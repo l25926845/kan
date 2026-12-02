@@ -236,7 +236,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        201
+        210
       ]
     ],
     "translation": ""
@@ -1243,6 +1243,18 @@
     ],
     "translation": "Referencia de API"
   },
+  "aAIQg2": {
+    "message": "Appearance",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        103
+      ]
+    ],
+    "translation": ""
+  },
   "bJZm1W": {
     "message": "Applicants",
     "placeholders": {},
@@ -1570,7 +1582,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        163
+        172
       ],
       [
         "src/views/board/components/List.tsx",
@@ -1753,11 +1765,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        213
+        222
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        170
+        175
       ],
       [
         "src/views/board/index.tsx",
@@ -2043,7 +2055,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        102
+        106
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2535,7 +2547,7 @@
       ],
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        271
+        280
       ],
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
@@ -2739,11 +2751,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        96
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        108
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -2763,7 +2775,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        69
       ]
     ],
     "translation": "Cambia el tamaño de fuente de la aplicación."
@@ -2775,7 +2787,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        58
+        59
       ]
     ],
     "translation": "Cambia tus preferencias de idioma."
@@ -3031,6 +3043,18 @@
       ]
     ],
     "translation": "Colaboración"
+  },
+  "rFmBG3": {
+    "message": "Color theme",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        108
+      ]
+    ],
+    "translation": ""
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -4069,11 +4093,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        75
+        78
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        88
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4325,7 +4349,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        39
+        40
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4774,7 +4798,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        46
+        47
       ]
     ],
     "translation": "Email"
@@ -5588,7 +5612,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        66
       ]
     ],
     "translation": "Tamaño de fuente"
@@ -5972,7 +5996,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        110
+        114
       ],
       [
         "src/pages/404.tsx",
@@ -6000,7 +6024,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        134
+        138
       ]
     ],
     "translation": "Ir a miembros"
@@ -6012,7 +6036,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        146
+        150
       ]
     ],
     "translation": "Ir a configuración"
@@ -6024,7 +6048,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        122
+        126
       ]
     ],
     "translation": "Ir a plantillas"
@@ -6300,6 +6324,18 @@
       ]
     ],
     "translation": "Ideas para mejorar esta página..."
+  },
+  "1qZ0Yq": {
+    "message": "Images are stored only in this browser (localStorage); text replaces the default \"kan.bn\".",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        189
+      ]
+    ],
+    "translation": ""
   },
   "l3s5ri": {
     "message": "Import",
@@ -6822,7 +6858,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        55
+        56
       ]
     ],
     "translation": "Idioma"
@@ -6846,11 +6882,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        256
+        265
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        222
+        226
       ]
     ],
     "translation": ""
@@ -7131,6 +7167,46 @@
     ],
     "translation": "Iniciar sesión | kan.bn"
   },
+  "iG7KNr": {
+    "message": "Logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        178
+      ],
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        135
+      ]
+    ],
+    "translation": ""
+  },
+  "Fl_7iz": {
+    "message": "Logo preview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        142
+      ]
+    ],
+    "translation": ""
+  },
+  "qx3VeD": {
+    "message": "Logo text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        175
+      ]
+    ],
+    "translation": ""
+  },
   "nOhz3x": {
     "message": "Logout",
     "placeholders": {},
@@ -7358,7 +7434,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        126
+        130
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -7474,7 +7550,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        283
+        292
       ]
     ],
     "translation": ""
@@ -7522,7 +7598,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        149
+        154
       ]
     ],
     "translation": "Mover a lista"
@@ -7584,7 +7660,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        282
+        291
       ]
     ],
     "translation": ""
@@ -7952,7 +8028,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        168
+        177
       ]
     ],
     "translation": ""
@@ -8149,7 +8225,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        78
+        81
       ]
     ],
     "translation": "Una vez que elimines tu cuenta, no hay vuelta atrás. Esta acción no se puede deshacer."
@@ -8997,7 +9073,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        144
+        152
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
@@ -9009,7 +9085,7 @@
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        102
+        103
       ],
       [
         "src/views/board/index.tsx",
@@ -9206,7 +9282,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        33
+        34
       ]
     ],
     "translation": "Foto de perfil"
@@ -9586,6 +9662,18 @@
     ],
     "translation": "Investigación"
   },
+  "XMbkus": {
+    "message": "Reset logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        184
+      ]
+    ],
+    "translation": ""
+  },
   "RfwZxd": {
     "message": "Reset password",
     "placeholders": {},
@@ -9795,6 +9883,18 @@
     ],
     "translation": "Guardar cambios"
   },
+  "EC6HAF": {
+    "message": "Save text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        179
+      ]
+    ],
+    "translation": ""
+  },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
     "placeholders": {},
@@ -9974,7 +10074,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        179
+        188
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -10130,7 +10230,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        98
+        101
       ]
     ],
     "translation": "Establece una contraseña para habilitar el inicio de sesión con contraseña."
@@ -10162,11 +10262,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        96
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        108
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -10214,7 +10314,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        138
+        142
       ]
     ],
     "translation": "Configuración"
@@ -10226,7 +10326,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        29
+        30
       ]
     ],
     "translation": "Configuración | Cuenta"
@@ -10338,6 +10438,18 @@
       ]
     ],
     "translation": "Mostrar primero la actividad más antigua"
+  },
+  "rWpMz9": {
+    "message": "Sidebar logo preview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        151
+      ]
+    ],
+    "translation": ""
   },
   "5lWFkC": {
     "message": "Sign in",
@@ -10679,15 +10791,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        233
+        246
       ],
       [
         "src/components/SideNavigation.tsx",
-        234
+        247
       ],
       [
         "src/components/SideNavigation.tsx",
-        244
+        257
       ]
     ],
     "translation": "Iniciar prueba gratuita"
@@ -10984,7 +11096,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        114
+        118
       ],
       [
         "src/views/boards/index.tsx",
@@ -11988,11 +12100,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        143
+        151
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        101
+        102
       ]
     ],
     "translation": "No se puede mover la tarjeta"
@@ -12681,6 +12793,18 @@
       ]
     ],
     "translation": "Error al subir"
+  },
+  "c232pZ": {
+    "message": "Upload image logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        168
+      ]
+    ],
+    "translation": ""
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -13536,7 +13660,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        97
+        100
       ]
     ],
     "translation": "Estás a punto de cambiar tu contraseña."

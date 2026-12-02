@@ -31,6 +31,7 @@ import ReactiveButton from "~/components/ReactiveButton";
 import UserMenu from "~/components/UserMenu";
 import WorkspaceMenu from "~/components/WorkspaceMenu";
 import { useWorkspace } from "~/providers/workspace";
+import { getLogoImage, getLogoText } from "~/utils/appearance";
 
 interface SideNavigationProps {
   user: UserType;
@@ -90,6 +91,9 @@ export default function SideNavigation({
   const isCloudEnv = env("NEXT_PUBLIC_KAN_ENV") === "cloud";
 
   const isDarkMode = resolvedTheme === "dark";
+
+  const logoText = getLogoText();
+  const logoImage = getLogoImage();
 
   const navigation: {
     name: string;
@@ -167,9 +171,18 @@ export default function SideNavigation({
           <div className="hidden h-[45px] items-center justify-between pb-3 md:flex">
             {!isCollapsed && (
               <Link href="/" className="block">
-                <h1 className="text-gradient pl-2 text-[17px] font-extrabold tracking-tight">
-                  kan.bn
-                </h1>
+                {logoImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- localStorage data URL, not a remote image
+                  <img
+                    src={logoImage}
+                    alt={t`Logo`}
+                    className="h-7 w-auto max-w-[140px] object-contain"
+                  />
+                ) : (
+                  <h1 className="text-gradient pl-2 text-[17px] font-extrabold tracking-tight">
+                    {logoText ?? "kan.bn"}
+                  </h1>
+                )}
               </Link>
             )}
             <Button

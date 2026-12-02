@@ -236,7 +236,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        201
+        210
       ]
     ],
     "translation": ""
@@ -1243,6 +1243,18 @@
     ],
     "translation": "API-reference"
   },
+  "aAIQg2": {
+    "message": "Appearance",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        103
+      ]
+    ],
+    "translation": ""
+  },
   "bJZm1W": {
     "message": "Applicants",
     "placeholders": {},
@@ -1570,7 +1582,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        163
+        172
       ],
       [
         "src/views/board/components/List.tsx",
@@ -1753,11 +1765,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        213
+        222
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        170
+        175
       ],
       [
         "src/views/board/index.tsx",
@@ -2043,7 +2055,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        102
+        106
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2535,7 +2547,7 @@
       ],
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        271
+        280
       ],
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
@@ -2739,11 +2751,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        96
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        108
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -2763,7 +2775,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        69
       ]
     ],
     "translation": "Skift appens skriftstørrelse."
@@ -2775,7 +2787,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        58
+        59
       ]
     ],
     "translation": "Skift dine sprogindstillinger."
@@ -3031,6 +3043,18 @@
       ]
     ],
     "translation": "Samarbejde"
+  },
+  "rFmBG3": {
+    "message": "Color theme",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        108
+      ]
+    ],
+    "translation": ""
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -4043,11 +4067,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        75
+        78
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        88
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4299,7 +4323,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        39
+        40
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4735,7 +4759,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        46
+        47
       ]
     ],
     "translation": "E-mail"
@@ -5536,7 +5560,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        66
       ]
     ],
     "translation": "Skriftstørrelse"
@@ -5920,7 +5944,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        110
+        114
       ],
       [
         "src/pages/404.tsx",
@@ -5948,7 +5972,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        134
+        138
       ]
     ],
     "translation": "Gå til medlemmer"
@@ -5960,7 +5984,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        146
+        150
       ]
     ],
     "translation": "Gå til indstillinger"
@@ -5972,7 +5996,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        122
+        126
       ]
     ],
     "translation": "Gå til skabeloner"
@@ -6248,6 +6272,18 @@
       ]
     ],
     "translation": "Idéer til at forbedre denne side..."
+  },
+  "1qZ0Yq": {
+    "message": "Images are stored only in this browser (localStorage); text replaces the default \"kan.bn\".",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        189
+      ]
+    ],
+    "translation": ""
   },
   "l3s5ri": {
     "message": "Import",
@@ -6757,7 +6793,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        55
+        56
       ]
     ],
     "translation": "Sprog"
@@ -6781,11 +6817,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        256
+        265
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        222
+        226
       ]
     ],
     "translation": ""
@@ -7053,6 +7089,46 @@
     ],
     "translation": "Login | kan.bn"
   },
+  "iG7KNr": {
+    "message": "Logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        178
+      ],
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        135
+      ]
+    ],
+    "translation": ""
+  },
+  "Fl_7iz": {
+    "message": "Logo preview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        142
+      ]
+    ],
+    "translation": ""
+  },
+  "qx3VeD": {
+    "message": "Logo text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        175
+      ]
+    ],
+    "translation": ""
+  },
   "nOhz3x": {
     "message": "Logout",
     "placeholders": {},
@@ -7280,7 +7356,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        126
+        130
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -7396,7 +7472,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        283
+        292
       ]
     ],
     "translation": ""
@@ -7444,7 +7520,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        149
+        154
       ]
     ],
     "translation": "Flyt til liste"
@@ -7506,7 +7582,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        282
+        291
       ]
     ],
     "translation": ""
@@ -7874,7 +7950,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        168
+        177
       ]
     ],
     "translation": ""
@@ -8071,7 +8147,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        78
+        81
       ]
     ],
     "translation": "Når du sletter din konto, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
@@ -8919,7 +8995,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        144
+        152
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
@@ -8931,7 +9007,7 @@
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        102
+        103
       ],
       [
         "src/views/board/index.tsx",
@@ -9128,7 +9204,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        33
+        34
       ]
     ],
     "translation": "Profilbillede"
@@ -9508,6 +9584,18 @@
     ],
     "translation": "Research"
   },
+  "XMbkus": {
+    "message": "Reset logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        184
+      ]
+    ],
+    "translation": ""
+  },
   "RfwZxd": {
     "message": "Reset password",
     "placeholders": {},
@@ -9717,6 +9805,18 @@
     ],
     "translation": "Gem ændringer"
   },
+  "EC6HAF": {
+    "message": "Save text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        179
+      ]
+    ],
+    "translation": ""
+  },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
     "placeholders": {},
@@ -9896,7 +9996,7 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        179
+        188
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -10052,7 +10152,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        98
+        101
       ]
     ],
     "translation": "Indstil en adgangskode for at aktivere login med adgangskode."
@@ -10084,11 +10184,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        96
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        108
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -10136,7 +10236,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        138
+        142
       ]
     ],
     "translation": "Indstillinger"
@@ -10148,7 +10248,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        29
+        30
       ]
     ],
     "translation": "Indstillinger | Konto"
@@ -10257,6 +10357,18 @@
       [
         "src/views/card/components/ActivitySortOrderToggle.tsx",
         16
+      ]
+    ],
+    "translation": ""
+  },
+  "rWpMz9": {
+    "message": "Sidebar logo preview",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        151
       ]
     ],
     "translation": ""
@@ -10601,15 +10713,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        233
+        246
       ],
       [
         "src/components/SideNavigation.tsx",
-        234
+        247
       ],
       [
         "src/components/SideNavigation.tsx",
-        244
+        257
       ]
     ],
     "translation": "Start gratis prøveperiode"
@@ -10906,7 +11018,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        114
+        118
       ],
       [
         "src/views/boards/index.tsx",
@@ -11910,11 +12022,11 @@
     "origin": [
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
-        143
+        151
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
-        101
+        102
       ]
     ],
     "translation": "Kunne ikke flytte kort"
@@ -12586,6 +12698,18 @@
       ]
     ],
     "translation": "Upload mislykkedes"
+  },
+  "c232pZ": {
+    "message": "Upload image logo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AppearanceSettings.tsx",
+        168
+      ]
+    ],
+    "translation": ""
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -13415,7 +13539,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        97
+        100
       ]
     ],
     "translation": "Du er ved at ændre din adgangskode."

@@ -19,6 +19,7 @@ import { KeyboardShortcutProvider } from "~/providers/keyboard-shortcuts";
 import { LinguiProviderWrapper } from "~/providers/lingui";
 import { ModalProvider } from "~/providers/modal";
 import { PopupProvider } from "~/providers/popup";
+import { applyAccentTheme } from "~/utils/appearance";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +53,12 @@ const MyApp: AppType = ({ Component, pageProps }: AppPropsWithLayout) => {
   }, [posthogKey]);
 
   const getLayout = Component.getLayout ?? ((page) => page);
+
+  // Apply the persisted accent theme before first paint to avoid a flash of
+  // the default color scheme.
+  useEffect(() => {
+    applyAccentTheme();
+  }, []);
 
   return (
     <>

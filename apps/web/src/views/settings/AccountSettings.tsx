@@ -12,6 +12,7 @@ import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
 import { useModal } from "~/providers/modal";
 import Avatar from "./components/Avatar";
+import { AppearanceSettings } from "./components/AppearanceSettings";
 import { ChangePasswordFormConfirmation } from "./components/ChangePasswordConfirmation";
 import { DeleteAccountConfirmation } from "./components/DeleteAccountConfirmation";
 import UpdateDisplayNameForm from "./components/UpdateDisplayNameForm";
@@ -69,6 +70,8 @@ export default function AccountSettings() {
           </p>
           <FontSizeSelector />
         </div>
+
+        <AppearanceSettings />
 
         <div className="mb-8 border-t border-light-300 dark:border-dark-300">
           <h2 className="mt-8 mb-4 text-[14px] font-bold text-neutral-900 dark:text-dark-1000">

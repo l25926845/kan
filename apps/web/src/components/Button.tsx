@@ -44,7 +44,7 @@ const Button = ({
             ? "h-10 w-10"
             : "h-9 w-9"),
     variant === "primary" &&
-      "bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-sm hover:-translate-y-px hover:brightness-110 hover:shadow-glow active:translate-y-0 active:brightness-95 dark:from-indigo-500 dark:via-violet-500 dark:to-fuchsia-500 dark:hover:shadow-glow",
+      "bg-primary-gradient text-white shadow-sm hover:-translate-y-px hover:brightness-110 hover:shadow-glow active:translate-y-0 active:brightness-95",
     variant === "secondary" &&
       "border border-light-600 bg-light-50 text-light-1000 hover:border-accent-300 hover:bg-accent-50 dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000 dark:hover:border-accent-600 dark:hover:bg-dark-400",
     variant === "danger" &&
