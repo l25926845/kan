@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.ts";
+
+/* v4 limits hover to devices that can hover; keep v3 so tapping still reveals hover-only controls */
+@custom-variant hover (&:hover);
+
+/* Our text-sm sets only the font size, as it did in v3, so line height still
+   comes from the parent or other classes */
+@theme {
+  --text-sm: initial;
+}
+
+@utility text-sm {
+  font-size: 0.8rem;
+}
+
+/* Keep Tailwind v3 defaults for borders, placeholders and button cursors */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: hsl(250deg 86% 92%);
+  }
+
+  .dark ::selection {
+    background-color: hsl(250deg 45% 38%);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(129 140 248 / 0.55);
+    outline-offset: 1px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(0 0 0 / 0.18) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(0 0 0 / 0.18);
+    border-radius: 9999px;
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(0 0 0 / 0.3);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 0.28);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.18);
+  }
+
+  .dark input:focus-visible,
+  .dark textarea:focus-visible,
+  .dark select:focus-visible {
+    box-shadow: 0 0 0 3px rgb(129 140 248 / 0.22);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: linear-gradient(120deg, #6366f1, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .modal-glow-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 2.5rem;
+    right: 2.5rem;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(99 102 241 / 0.55),
+      rgb(217 70 239 / 0.45),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
+@utility break-anywhere {
+  @supports not (overflow-wrap: anywhere) {
+    word-break: break-word;
+  }
+
+  @supports (overflow-wrap: anywhere) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer utilities {
+  html {
+    font-size: 14px;
+  }
+
+  [contenteditable="true"]:empty:before {
+    content: attr(placeholder);
+    display: block;
+    color: #707070;
+    font-size: 0.8rem;
+  }
+
+  .gradient-border::before {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 45deg,
+      rgba(244, 114, 182, 0.4) 85deg,
+      rgba(192, 132, 252, 0.4) 95deg,
+      transparent 110deg,
+      transparent 360deg
+    );
+    content: "";
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+  }
+}
+
+/* Tippy.js tooltip theme */
+.tippy-box[data-theme~="tooltip"] {
+  @apply rounded-md border border-light-600 bg-white px-2 py-1 text-sm text-neutral-900 shadow-lg dark:border-dark-600 dark:bg-dark-100 dark:text-dark-1000;
+}
+
+.tippy-box[data-theme~="tooltip"] > .tippy-arrow::before {
+  @apply border-t-light-600 dark:border-t-dark-600;
+}
+
+.tippy-box[data-theme~="tooltip"][data-placement^="bottom"]
+  > .tippy-arrow::before {
+  @apply border-b-light-600 dark:border-b-dark-600;
+}
