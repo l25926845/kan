@@ -1,4 +1,8 @@
 import type { Readable } from "node:stream";
+import { createWriteStream, existsSync, mkdirSync } from "node:fs";
+import { unlink } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
+import path from "node:path";
 import {
   BadRequestException,
   Injectable,
@@ -28,6 +32,36 @@ import { db } from "../../common/session.util.js";
 const log = createLogger("attachment");
 
 const getBucket = () => process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+
+// Local-disk attachment storage: when ATTACHMENTS_LOCAL_DIR is set, files are
+// written under that directory instead of S3 (no bucket or cloud storage
+// needed for self-hosted single-box deployments).
+const localAttachmentsDir = () => process.env.ATTACHMENTS_LOCAL_DIR;
+
+const writeLocalFile = async (
+  body: Readable,
+  relativeKey: string,
+): Promise<void> => {
+  const dir = localAttachmentsDir();
+  if (!dir) throw new InternalServerErrorException("Local attachments dir not configured");
+  const filePath = path.join(dir, relativeKey);
+  if (!filePath.startsWith(path.resolve(dir) + path.sep))
+    throw new BadRequestException("Invalid attachment key");
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  await pipeline(body, createWriteStream(filePath));
+};
+
+const removeLocalFile = async (relativeKey: string): Promise<void> => {
+  const dir = localAttachmentsDir();
+  if (!dir) return;
+  const filePath = path.join(dir, relativeKey);
+  if (!filePath.startsWith(path.resolve(dir) + path.sep)) return;
+  try {
+    if (existsSync(filePath)) await unlink(filePath);
+  } catch {
+    // best-effort cleanup
+  }
+};
 
 const sanitizeFilename = (filename: string) =>
   filename.replace(/[^a-zA-Z0-9._-]/g, "_").substring(0, 200);
@@ -91,17 +125,21 @@ export class AttachmentService {
     userId: string;
   }) {
     const card = await this.assertCanEditCard(input.cardPublicId, input.userId);
-    const bucket = this.bucket();
     const filename = sanitizeFilename(input.filename);
     const s3Key = `${await this.keyPrefix(card, input.cardPublicId)}${generateUID()}-${filename}`;
 
-    await uploadObject(
-      bucket,
-      s3Key,
-      input.body,
-      input.contentType,
-      input.size,
-    );
+    if (localAttachmentsDir()) {
+      await writeLocalFile(input.body, s3Key);
+    } else {
+      const bucket = this.bucket();
+      await uploadObject(
+        bucket,
+        s3Key,
+        input.body,
+        input.contentType,
+        input.size,
+      );
+    }
 
     return this.saveAttachment(card, {
       s3Key,
@@ -192,15 +230,19 @@ export class AttachmentService {
       type: board.type,
     });
 
-    const bucket = getBucket();
-    if (bucket) {
-      try {
-        await deleteObject(bucket, attachment.s3Key);
-      } catch (error) {
-        log.error(
-          { err: error, s3Key: attachment.s3Key },
-          "Failed to delete attachment from S3",
-        );
+    if (localAttachmentsDir()) {
+      await removeLocalFile(attachment.s3Key);
+    } else {
+      const bucket = getBucket();
+      if (bucket) {
+        try {
+          await deleteObject(bucket, attachment.s3Key);
+        } catch (error) {
+          log.error(
+            { err: error, s3Key: attachment.s3Key },
+            "Failed to delete attachment from S3",
+          );
+        }
       }
     }
 

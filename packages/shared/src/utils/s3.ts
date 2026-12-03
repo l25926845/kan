@@ -156,6 +156,15 @@ export async function generateAttachmentUrl(
     return null;
   }
 
+  // Local-disk mode: serve the file through the web download route.
+  if (process.env.ATTACHMENTS_LOCAL_DIR) {
+    const base = env("NEXT_PUBLIC_BASE_URL") ?? "";
+    const url = new URL("/api/download/attachment", base || "http://localhost");
+    url.searchParams.set("key", attachmentKey);
+    if (downloadFilename) url.searchParams.set("filename", downloadFilename);
+    return url.toString();
+  }
+
   const bucket = env("NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME");
   if (!bucket) {
     return null;

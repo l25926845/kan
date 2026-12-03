@@ -19,7 +19,9 @@ import {
   UploadUrlResponseDto,
 } from "./dto/attachment.dto.js";
 
-const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
+// Attachment size cap is configurable via ATTACHMENT_MAX_BYTES (default 50MB);
+// set it to a larger value (or effectively unlimited) as needed.
+const MAX_ATTACHMENT_BYTES = Number(process.env.ATTACHMENT_MAX_BYTES ?? 50 * 1024 * 1024);
 
 @AuthenticatedController("Attachments", "cards/:cardPublicId/attachments")
 export class CardAttachmentController {

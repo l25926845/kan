@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "https://turborepo.org/schema.json",
   "ui": "tui",
   "tasks": {
@@ -48,6 +48,8 @@
   "globalEnv": [
     "KAN_ADMIN_API_KEY",
     "POSTGRES_URL",
+    "ATTACHMENTS_LOCAL_DIR",
+    "ATTACHMENT_MAX_BYTES",
     "TRELLO_APP_API_KEY",
     "TRELLO_APP_SECRET",
     "TRELLO_API_URL",
