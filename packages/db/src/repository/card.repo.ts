@@ -24,6 +24,7 @@ import {
   workspaceMembers,
   workspaces,
 } from "@kan/db/schema";
+import type { CardStatus } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
@@ -45,6 +46,7 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end";
     startDate?: Date | null; endDate?: Date | null;
+    status?: CardStatus;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -107,6 +109,7 @@ export const create = async (
         cardNumber,
         startDate: cardInput.startDate ?? null,
         endDate: cardInput.endDate ?? null,
+        status: cardInput.status ?? "not_started",
       })
       .returning({
         id: cards.id,
@@ -324,6 +327,7 @@ export const update = async (
     title?: string;
     description?: string | null;
     startDate?: Date | null; endDate?: Date | null;
+    status?: CardStatus;
   },
   args: {
     cardPublicId: string;
@@ -335,7 +339,8 @@ export const update = async (
       title: cardInput.title,
       description: cardInput.description,
       startDate: cardInput.startDate !== undefined ? cardInput.startDate : undefined,
-        endDate: cardInput.endDate !== undefined ? cardInput.endDate : undefined,
+      endDate: cardInput.endDate !== undefined ? cardInput.endDate : undefined,
+      ...(cardInput.status !== undefined && { status: cardInput.status }),
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -419,6 +424,7 @@ export const bulkCreate = async (
     index: number;
     importId?: number;
     startDate?: Date | null; endDate?: Date | null;
+    status?: CardStatus;
   }[],
 ) => {
   if (cardInput.length === 0) return [];
@@ -469,6 +475,7 @@ export const bulkCreate = async (
       cardNumber: number;
       importId?: number;
       startDate: Date | null; endDate: Date | null;
+      status: CardStatus;
     }[] = [];
 
     // For each list, append incoming cards after current max index, preserving incoming order
@@ -498,7 +505,8 @@ export const bulkCreate = async (
           cardNumber,
           importId: it.importId,
           startDate: it.startDate ?? null,
-        endDate: it.endDate ?? null,
+          endDate: it.endDate ?? null,
+          status: it.status ?? "not_started",
         });
       }
     }
@@ -614,6 +622,7 @@ export const getWithListAndMembersByPublicId = async (
       description: true,
       startDate: true,
       endDate: true,
+      status: true,
       createdBy: true,
       cardNumber: true,
       index: true,
@@ -1013,6 +1022,7 @@ export const reorder = async (
         description: true,
         startDate: true,
         endDate: true,
+        status: true,
       },
       where: eq(cards.id, card.id),
     });

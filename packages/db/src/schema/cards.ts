@@ -48,12 +48,25 @@ export const activityTypes = [
   "card.updated.dueDate.added",
   "card.updated.dueDate.updated",
   "card.updated.dueDate.removed",
+  "card.updated.status",
   "card.archived",
 ] as const;
 
 export type ActivityType = (typeof activityTypes)[number];
 
 export const activityTypeEnum = pgEnum("card_activity_type", activityTypes);
+
+// Card lifecycle status: flow is not_started -> in_progress -> pending_review ->
+// completed, with blocked as an orthogonal state.
+export const cardStatuses = [
+  "not_started",
+  "in_progress",
+  "pending_review",
+  "completed",
+  "blocked",
+] as const;
+export type CardStatus = (typeof cardStatuses)[number];
+export const cardStatusEnum = pgEnum("card_status", cardStatuses);
 
 export const cards = pgTable(
   "card",
@@ -81,6 +94,7 @@ export const cards = pgTable(
     ),
     startDate: timestamp("startDate"),
     endDate: timestamp("endDate"),
+    status: cardStatusEnum("status").notNull().default("not_started"),
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),

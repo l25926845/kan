@@ -311,6 +311,7 @@ export const getByPublicId = async (
               index: true,
               startDate: true,
               endDate: true,
+              status: true,
               cardNumber: true,
             },
             with: {
@@ -633,6 +634,7 @@ export const getBySlug = async (
               index: true,
               startDate: true,
               endDate: true,
+              status: true,
               cardNumber: true,
             },
             with: {
