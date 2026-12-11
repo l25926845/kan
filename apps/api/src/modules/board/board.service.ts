@@ -30,18 +30,21 @@ import {
 
 import { db } from "../../common/session.util.js";
 
-type WithIsoDueDates<B> = B extends { lists: (infer L)[] }
+type WithIsoDates<B> = B extends { lists: (infer L)[] }
   ? Omit<B, "lists"> & {
       lists: (L extends { cards: (infer C)[] }
         ? Omit<L, "cards"> & {
-            cards: (Omit<C, "dueDate"> & { dueDate: string | null })[];
+            cards: (Omit<C, "startDate" | "endDate"> & {
+              startDate: string | null;
+              endDate: string | null;
+            })[];
           }
         : never)[];
     }
   : never;
 
-const withIsoDueDates = <
-  B extends { lists: { cards: { dueDate: Date | null }[] }[] },
+const withIsoDates = <
+  B extends { lists: { cards: { startDate: Date | null; endDate: Date | null }[] }[] },
 >(
   board: B,
 ) =>
@@ -51,10 +54,11 @@ const withIsoDueDates = <
       ...list,
       cards: list.cards.map((card) => ({
         ...card,
-        dueDate: card.dueDate?.toISOString() ?? null,
+        startDate: card.startDate?.toISOString() ?? null,
+        endDate: card.endDate?.toISOString() ?? null,
       })),
     })),
-  }) as unknown as WithIsoDueDates<B>;
+  }) as unknown as WithIsoDates<B>;
 
 @Injectable()
 export class BoardService {
@@ -207,7 +211,7 @@ export class BoardService {
       })),
     );
 
-    return withIsoDueDates({
+    return withIsoDates({
       ...result,
       lists: listsWithAvatarUrls,
       workspace: workspaceWithAvatarUrls,
@@ -261,7 +265,7 @@ export class BoardService {
         `Board with slug ${input.boardSlug} not found`,
       );
 
-    return withIsoDueDates(result);
+    return withIsoDates(result);
   }
 
   async create(input: {

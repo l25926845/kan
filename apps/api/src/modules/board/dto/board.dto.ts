@@ -97,7 +97,8 @@ const boardDetailCardSchema = z.object({
   description: z.string().nullable(),
   index: z.number(),
   cardNumber: z.number().nullable(),
-  dueDate: z.iso.datetime().nullable(),
+  startDate: z.iso.datetime().nullable(),
+  endDate: z.iso.datetime().nullable(),
   labels: z.array(labelSchema),
   members: z.array(
     z.object({
@@ -198,7 +199,8 @@ export const BoardBySlugSchema = z.object({
           title: z.string(),
           description: z.string().nullable(),
           index: z.number(),
-          dueDate: z.iso.datetime().nullable(),
+          startDate: z.iso.datetime().nullable(),
+          endDate: z.iso.datetime().nullable(),
           labels: z.array(labelSchema),
           attachments: z.array(z.object({ publicId: z.string() })),
           checklists: z.array(checklistSchema),

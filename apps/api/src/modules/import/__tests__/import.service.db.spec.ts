@@ -206,7 +206,7 @@ describe("Trello import (database)", () => {
         list: list.name,
         cards: list.cards.map((c) => ({
           title: c.title,
-          due: c.dueDate?.toISOString() ?? null,
+          due: c.endDate?.toISOString() ?? null,
           labels: c.labels.map((l) => l.label.name).sort(),
           checklists: c.checklists.map((checklist) => ({
             name: checklist.name,

@@ -58,14 +58,14 @@ describe("CreateCardSchema", () => {
     };
 
     expect(
-      CreateCardSchema.parse({ ...base, dueDate: "2026-03-01T00:00:00.000Z" })
-        .dueDate,
+      CreateCardSchema.parse({ ...base, endDate: "2026-03-01T00:00:00.000Z" })
+        .endDate,
     ).toEqual(new Date("2026-03-01T00:00:00.000Z"));
-    expect(CreateCardSchema.parse({ ...base, dueDate: null }).dueDate).toBe(
+    expect(CreateCardSchema.parse({ ...base, endDate: null }).endDate).toBe(
       null,
     );
     expect(
-      CreateCardSchema.safeParse({ ...base, dueDate: "next tuesday" }).success,
+      CreateCardSchema.safeParse({ ...base, endDate: "next tuesday" }).success,
     ).toBe(false);
   });
 });

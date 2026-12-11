@@ -263,7 +263,8 @@ const importTrelloBoard = (
           workspaceId,
           index,
           importId,
-          dueDate: card.due ? new Date(card.due) : null,
+          startDate: null,
+          endDate: card.due ? new Date(card.due) : null,
         });
       });
     }

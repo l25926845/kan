@@ -4,8 +4,12 @@ import { z } from "zod";
 import { memberStatuses } from "@kan/db/schema";
 
 const isoDate = z.iso.datetime();
-// Request due dates arrive as ISO strings; the service works with Dates.
-const dueDateInput = isoDate
+// Request dates arrive as ISO strings; the service works with Dates.
+const startDateInput = isoDate
+  .transform((value) => new Date(value))
+  .nullable()
+  .optional();
+const endDateInput = isoDate
   .transform((value) => new Date(value))
   .nullable()
   .optional();
@@ -40,8 +44,10 @@ const activityBase = {
   toTitle: z.string().nullable(),
   fromDescription: z.string().nullable(),
   toDescription: z.string().nullable(),
-  fromDueDate: isoDate.nullable(),
-  toDueDate: isoDate.nullable(),
+  fromStartDate: isoDate.nullable(),
+  toStartDate: isoDate.nullable(),
+  fromEndDate: isoDate.nullable(),
+  toEndDate: isoDate.nullable(),
   fromList: listRefSchema,
   toList: listRefSchema,
   label: z.object({ publicId: z.string(), name: z.string() }).nullable(),
@@ -71,8 +77,11 @@ export const CreateCardSchema = z.object({
   position: z
     .enum(["start", "end"])
     .describe("Add the card at the start or end of the list."),
-  dueDate: dueDateInput.describe(
-    "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
+  startDate: startDateInput.describe(
+    "Start date in ISO 8601.",
+  ),
+  endDate: endDateInput.describe(
+    "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
   ),
 });
 
@@ -103,8 +112,11 @@ export const UpdateCardSchema = z.object({
     .min(12)
     .optional()
     .describe("Public ID of a list to move the card to."),
-  dueDate: dueDateInput.describe(
-    "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
+  startDate: startDateInput.describe(
+    "Start date in ISO 8601.",
+  ),
+  endDate: endDateInput.describe(
+    "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
   ),
 });
 
@@ -114,7 +126,8 @@ export const CardUpdateResponseSchema = z.object({
   publicId: z.string(),
   title: z.string(),
   description: z.string().nullable(),
-  dueDate: isoDate.nullable(),
+  startDate: isoDate.nullable(),
+  endDate: isoDate.nullable(),
 });
 
 export class CardUpdateResponseDto extends createZodDto(
@@ -191,7 +204,8 @@ export const CardDetailSchema = z.object({
   description: z.string().nullable(),
   cardNumber: z.number().nullable(),
   index: z.number(),
-  dueDate: isoDate.nullable(),
+  startDate: isoDate.nullable(),
+  endDate: isoDate.nullable(),
   createdBy: z.string().nullable(),
   labels: z.array(labelSchema),
   attachments: z.array(

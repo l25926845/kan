@@ -44,7 +44,7 @@ export const create = async (
     listId: number;
     workspaceId: number;
     position: "start" | "end";
-    dueDate?: Date | null;
+    startDate?: Date | null; endDate?: Date | null;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -105,7 +105,8 @@ export const create = async (
         listId: cardInput.listId,
         index: index,
         cardNumber,
-        dueDate: cardInput.dueDate ?? null,
+        startDate: cardInput.startDate ?? null,
+        endDate: cardInput.endDate ?? null,
       })
       .returning({
         id: cards.id,
@@ -322,7 +323,7 @@ export const update = async (
   cardInput: {
     title?: string;
     description?: string | null;
-    dueDate?: Date | null;
+    startDate?: Date | null; endDate?: Date | null;
   },
   args: {
     cardPublicId: string;
@@ -333,7 +334,8 @@ export const update = async (
     .set({
       title: cardInput.title,
       description: cardInput.description,
-      dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      startDate: cardInput.startDate !== undefined ? cardInput.startDate : undefined,
+        endDate: cardInput.endDate !== undefined ? cardInput.endDate : undefined,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -342,7 +344,8 @@ export const update = async (
       publicId: cards.publicId,
       title: cards.title,
       description: cards.description,
-      dueDate: cards.dueDate,
+      startDate: cards.startDate,
+        endDate: cards.endDate,
     });
 
   return result;
@@ -377,7 +380,8 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       title: true,
       description: true,
       listId: true,
-      dueDate: true,
+      startDate: true,
+      endDate: true,
     },
     with: {
       list: {
@@ -414,7 +418,7 @@ export const bulkCreate = async (
     workspaceId: number;
     index: number;
     importId?: number;
-    dueDate?: Date | null;
+    startDate?: Date | null; endDate?: Date | null;
   }[],
 ) => {
   if (cardInput.length === 0) return [];
@@ -464,7 +468,7 @@ export const bulkCreate = async (
       index: number;
       cardNumber: number;
       importId?: number;
-      dueDate: Date | null;
+      startDate: Date | null; endDate: Date | null;
     }[] = [];
 
     // For each list, append incoming cards after current max index, preserving incoming order
@@ -493,7 +497,8 @@ export const bulkCreate = async (
           index: nextIndex++,
           cardNumber,
           importId: it.importId,
-          dueDate: it.dueDate ?? null,
+          startDate: it.startDate ?? null,
+        endDate: it.endDate ?? null,
         });
       }
     }
@@ -607,7 +612,8 @@ export const getWithListAndMembersByPublicId = async (
       publicId: true,
       title: true,
       description: true,
-      dueDate: true,
+      startDate: true,
+      endDate: true,
       createdBy: true,
       cardNumber: true,
       index: true,
@@ -752,6 +758,10 @@ export const getWithListAndMembersByPublicId = async (
           toDescription: true,
           fromDueDate: true,
           toDueDate: true,
+          fromStartDate: true,
+          toStartDate: true,
+          fromEndDate: true,
+          toEndDate: true,
         },
         with: {
           fromList: {
@@ -1001,7 +1011,8 @@ export const reorder = async (
         publicId: true,
         title: true,
         description: true,
-        dueDate: true,
+        startDate: true,
+        endDate: true,
       },
       where: eq(cards.id, card.id),
     });

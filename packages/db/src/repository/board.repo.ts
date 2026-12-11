@@ -149,14 +149,14 @@ const buildDueDateWhere = (filters: DueDateFilter[]) => {
       const conditions: ReturnType<typeof and>[] = [];
 
       if (filter.hasNoDueDate) {
-        conditions.push(isNull(cards.dueDate));
+        conditions.push(isNull(cards.endDate));
       } else {
-        conditions.push(isNotNull(cards.dueDate));
+        conditions.push(isNotNull(cards.endDate));
 
         if (filter.startDate)
-          conditions.push(gte(cards.dueDate, filter.startDate));
+          conditions.push(gte(cards.endDate, filter.startDate));
 
-        if (filter.endDate) conditions.push(lt(cards.dueDate, filter.endDate));
+        if (filter.endDate) conditions.push(lt(cards.endDate, filter.endDate));
       }
 
       return conditions.length > 0 ? and(...conditions) : undefined;
@@ -167,6 +167,9 @@ const buildDueDateWhere = (filters: DueDateFilter[]) => {
 
   return or(...clauses);
 };
+
+export const getById = async (db: dbClient, boardId: number) =>
+  db.query.boards.findFirst({ where: eq(boards.id, boardId) });
 
 export const getByPublicId = async (
   db: dbClient,
@@ -304,7 +307,8 @@ export const getByPublicId = async (
               description: includeCardDetails,
               listId: true,
               index: true,
-              dueDate: true,
+              startDate: true,
+              endDate: true,
               cardNumber: true,
             },
             with: {
@@ -625,7 +629,8 @@ export const getBySlug = async (
               description: true,
               listId: true,
               index: true,
-              dueDate: true,
+              startDate: true,
+              endDate: true,
               cardNumber: true,
             },
             with: {

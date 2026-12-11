@@ -44,6 +44,10 @@ export const create = async (
     toComment?: string;
     fromDueDate?: Date;
     toDueDate?: Date;
+    fromStartDate?: Date;
+    toStartDate?: Date;
+    fromEndDate?: Date;
+    toEndDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
   },
@@ -70,6 +74,10 @@ export const create = async (
       toComment: activityInput.toComment,
       fromDueDate: activityInput.fromDueDate,
       toDueDate: activityInput.toDueDate,
+      fromStartDate: activityInput.fromStartDate,
+      toStartDate: activityInput.toStartDate,
+      fromEndDate: activityInput.fromEndDate,
+      toEndDate: activityInput.toEndDate,
       sourceBoardId: activityInput.sourceBoardId,
       attachmentId: activityInput.attachmentId,
     })
@@ -96,6 +104,10 @@ export const bulkCreate = async (
     createdBy: string;
     fromDueDate?: Date;
     toDueDate?: Date;
+    fromStartDate?: Date;
+    toStartDate?: Date;
+    fromEndDate?: Date;
+    toEndDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
   }[],
@@ -187,6 +199,10 @@ export const getPaginatedActivities = async (
       toDescription: true,
       fromDueDate: true,
       toDueDate: true,
+      fromStartDate: true,
+      toStartDate: true,
+      fromEndDate: true,
+      toEndDate: true,
     },
     where: and(
       eq(cardActivities.cardId, cardId),

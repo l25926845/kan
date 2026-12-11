@@ -154,6 +154,10 @@ export const cardActivities = pgTable("card_activity", {
   toComment: text("toComment"),
   fromDueDate: timestamp("fromDueDate"),
   toDueDate: timestamp("toDueDate"),
+  fromStartDate: timestamp("fromStartDate"),
+  toStartDate: timestamp("toStartDate"),
+  fromEndDate: timestamp("fromEndDate"),
+  toEndDate: timestamp("toEndDate"),
   sourceBoardId: bigint("sourceBoardId", { mode: "number" }).references(
     () => boards.id,
     { onDelete: "set null" },

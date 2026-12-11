@@ -19,7 +19,8 @@ export interface WebhookPayload {
       publicId: string;
       title: string;
       description?: string | null;
-      dueDate?: string | null; // ISO string after JSON serialization
+      startDate?: string | null; // ISO string after JSON serialization
+      endDate?: string | null;
       listId: string;
       boardId: string;
     };
@@ -225,7 +226,8 @@ export function createCardWebhookPayload(
     publicId: string;
     title: string;
     description?: string | null;
-    dueDate?: Date | null;
+    startDate?: Date | null;
+    endDate?: Date | null;
     listId: string;
   },
   context: {
@@ -248,7 +250,8 @@ export function createCardWebhookPayload(
         publicId: card.publicId,
         title: card.title,
         description: card.description,
-        dueDate: card.dueDate?.toISOString() ?? null,
+        startDate: card.startDate?.toISOString() ?? null,
+        endDate: card.endDate?.toISOString() ?? null,
         listId: card.listId,
         boardId: context.boardId,
       },

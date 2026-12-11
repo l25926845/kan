@@ -161,7 +161,8 @@ export class WebhookService {
         publicId: "test-card-public-id",
         title: "Test Card",
         description: "This is a test webhook payload",
-        dueDate: null,
+        startDate: null,
+        endDate: null,
         listId: "test-list-id",
       },
       {

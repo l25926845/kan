@@ -21,10 +21,10 @@ const board = {
   deletedAt: null,
 };
 
-const card = (dueDate: Date | null) => ({
+const card = (endDate: Date | null) => ({
   publicId: "card_1",
   title: "Card",
-  dueDate,
+  endDate,
   members: [],
   summary: undefined,
 });
@@ -73,7 +73,7 @@ describe("BoardService.byId", () => {
     );
     expect(filter).toHaveBeenCalledWith(expect.anything(), board, members);
     expect(result.workspace.members).toEqual([]);
-    expect(result.lists[0]?.cards[0]?.dueDate).toBe("2026-02-01T00:00:00.000Z");
+    expect(result.lists[0]?.cards[0]?.endDate).toBe("2026-02-01T00:00:00.000Z");
   });
 
   it("throws NOT_FOUND for an unknown board", async () => {
@@ -117,7 +117,7 @@ describe("BoardService.bySlug", () => {
       boardSlug: "roadmap",
     });
 
-    expect(result.lists[0]?.cards[0]?.dueDate).toBeNull();
+    expect(result.lists[0]?.cards[0]?.endDate).toBeNull();
   });
 });
 

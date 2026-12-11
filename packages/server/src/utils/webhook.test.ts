@@ -59,7 +59,8 @@ describe("webhook utilities", () => {
         publicId: "card-pub-123",
         title: "Test Card",
         description: undefined,
-        dueDate: null,
+        startDate: null,
+        endDate: null,
         listId: "list-456",
         boardId: "board-789",
       });
@@ -67,7 +68,7 @@ describe("webhook utilities", () => {
     });
 
     it("includes optional card fields when provided", () => {
-      const dueDate = new Date("2024-02-01T10:00:00.000Z");
+      const endDate = new Date("2024-02-01T10:00:00.000Z");
       const payload = createCardWebhookPayload(
         "card.updated",
         {
@@ -75,7 +76,7 @@ describe("webhook utilities", () => {
           publicId: "card-pub-123",
           title: "Test Card",
           description: "A description",
-          dueDate,
+          endDate,
           listId: "list-456",
         },
         {
@@ -84,7 +85,7 @@ describe("webhook utilities", () => {
       );
 
       expect(payload.data.card.description).toBe("A description");
-      expect(payload.data.card.dueDate).toBe("2024-02-01T10:00:00.000Z");
+      expect(payload.data.card.endDate).toBe("2024-02-01T10:00:00.000Z");
     });
 
     it("includes board context when provided", () => {

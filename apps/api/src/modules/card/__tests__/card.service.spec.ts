@@ -40,7 +40,7 @@ const list = {
 
 const cardDetail = {
   publicId: "card_1234567",
-  dueDate: new Date("2026-03-01T00:00:00.000Z"),
+  startDate: new Date("2026-03-01T00:00:00.000Z"),
   attachments: [],
   activities: [{ createdAt: new Date("2026-01-01T00:00:00.000Z") }],
   list: { board: { workspace: { members: [] } } },
@@ -92,7 +92,7 @@ describe("CardService.byId", () => {
     const result = await service.byId({ cardPublicId: "card_1234567" });
 
     expect(permissions.assertPermission).not.toHaveBeenCalled();
-    expect(result.dueDate).toBe("2026-03-01T00:00:00.000Z");
+    expect(result.endDate).toBe("2026-03-01T00:00:00.000Z");
     expect(result.activities[0]?.createdAt).toBe("2026-01-01T00:00:00.000Z");
   });
 
@@ -229,7 +229,8 @@ describe("CardService.update", () => {
     publicId: "card_1234567",
     title: "Old",
     description: null,
-    dueDate: null,
+    startDate: null,
+        endDate: null,
     listId: 7,
     list: { publicId: "list_1234567", name: "To do" },
   };
@@ -238,7 +239,8 @@ describe("CardService.update", () => {
     publicId: "card_1234567",
     title: "Old",
     description: null,
-    dueDate: new Date("2026-04-01T00:00:00.000Z"),
+    startDate: null,
+    endDate: new Date("2026-04-01T00:00:00.000Z"),
   };
 
   beforeEach(() => {
@@ -266,12 +268,12 @@ describe("CardService.update", () => {
 
     const result = await service.update({
       cardPublicId: "card_1234567",
-      dueDate: updated.dueDate,
+      endDate: updated.endDate,
       userId: "user_1",
       userName: "Henry",
     });
 
-    expect(result.dueDate).toBe("2026-04-01T00:00:00.000Z");
+    expect(result.endDate).toBe("2026-04-01T00:00:00.000Z");
     expect(cardActivityRepo.bulkCreate).toHaveBeenCalledWith(
       expect.anything(),
       [expect.objectContaining({ type: "card.updated.dueDate.added" })],
@@ -513,7 +515,8 @@ describe("paused members", () => {
       publicId: "card_1234567",
       title: "Card",
       description: null,
-      dueDate: null,
+      startDate: null,
+        endDate: null,
       listId: 7,
       list: { publicId: "list_1234567", name: "To do" },
     });
@@ -565,7 +568,8 @@ describe("paused members", () => {
     vi.spyOn(cardRepo, "getWithListAndMembersByPublicId").mockResolvedValue({
       title: "Card",
       description: null,
-      dueDate: null,
+      startDate: null,
+        endDate: null,
       labels: [],
       members: [{ publicId: "activeMember1" }, { publicId: pausedId }],
       checklists: [],

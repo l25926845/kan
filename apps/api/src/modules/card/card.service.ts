@@ -6,6 +6,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 
+import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
@@ -46,7 +47,8 @@ export class CardService {
     labelPublicIds: string[];
     memberPublicIds: string[];
     position: "start" | "end";
-    dueDate?: Date | null;
+    startDate?: Date | null;
+    endDate?: Date | null;
     userId: string;
     userName: string;
   }) {
@@ -131,6 +133,20 @@ export class CardService {
       description ?? "",
     );
 
+    // Date range validation: end must not precede start; project boards may
+    // require dates on every card.
+    const board = await boardRepo.getById(db, list.boardId);
+    if (
+      input.startDate &&
+      input.endDate &&
+      input.endDate.getTime() < input.startDate.getTime()
+    )
+      throw new BadRequestException("End date must not be before start date");
+    if (board?.requireDates && !input.endDate)
+      throw new BadRequestException(
+        "This board requires a date range on every card",
+      );
+
     const newCard = await cardRepo.create(db, {
       title: input.title,
       description,
@@ -138,7 +154,8 @@ export class CardService {
       listId: list.id,
       workspaceId: list.workspaceId,
       position: input.position,
-      dueDate: input.dueDate ?? null,
+      startDate: input.startDate ?? null,
+          endDate: input.endDate ?? null,
     });
 
     const newCardId = newCard.id;
@@ -220,7 +237,8 @@ export class CardService {
           publicId: newCard.publicId,
           title: input.title,
           description: input.description,
-          dueDate: input.dueDate ?? null,
+          startDate: input.startDate ?? null,
+          endDate: input.endDate ?? null,
           listId: list.publicId,
         },
         {
@@ -799,7 +817,8 @@ export class CardService {
     description?: string;
     index?: number;
     listPublicId?: string;
-    dueDate?: Date | null;
+    startDate?: Date | null;
+    endDate?: Date | null;
     userId: string;
     userName: string;
   }) {
@@ -828,6 +847,8 @@ export class CardService {
     });
 
     const existingCard = await cardRepo.getByPublicId(db, input.cardPublicId);
+
+    const board = await boardRepo.getById(db, card.boardId);
 
     let newListId: number | undefined;
     let newList:
@@ -876,11 +897,13 @@ export class CardService {
           title: string;
           description: string | null;
           publicId: string;
-          dueDate: Date | null;
+          startDate: Date | null;
+          endDate: Date | null;
         }
       | undefined;
 
-    const previousDueDate = existingCard.dueDate;
+    const previousStartDate = existingCard.startDate;
+    const previousEndDate = existingCard.endDate;
     const normalizedDescription =
       input.description !== undefined
         ? normalizeDescription(input.description)
@@ -897,10 +920,29 @@ export class CardService {
         normalizedDescription ?? "",
       );
 
+    // Date range validation: end must not precede start; project boards may
+    // require dates on every card.
+    if (
+      input.startDate &&
+      input.endDate &&
+      input.endDate.getTime() < input.startDate.getTime()
+    )
+      throw new BadRequestException("End date must not be before start date");
+    if (input.endDate === undefined && board?.requireDates) {
+      // Board requires dates: clearing the end date is only allowed when the
+      // board switch is off; block it here when the card currently has one.
+      if (existingCard.endDate) {
+        throw new BadRequestException(
+          "This board requires a date range on every card",
+        );
+      }
+    }
+
     if (
       input.title ||
       normalizedDescription !== undefined ||
-      input.dueDate !== undefined
+      input.startDate !== undefined ||
+      input.endDate !== undefined
     ) {
       result = await cardRepo.update(
         db,
@@ -909,7 +951,8 @@ export class CardService {
           ...(normalizedDescription !== undefined && {
             description: normalizedDescription,
           }),
-          ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
+          ...(input.startDate !== undefined && { startDate: input.startDate }),
+          ...(input.endDate !== undefined && { endDate: input.endDate }),
         },
         { cardPublicId: input.cardPublicId },
       );
@@ -959,17 +1002,30 @@ export class CardService {
     }
 
     if (
-      input.dueDate !== undefined &&
-      previousDueDate?.getTime() !== input.dueDate?.getTime()
+      input.startDate !== undefined &&
+      previousStartDate?.getTime() !== input.startDate?.getTime()
+    ) {
+      activities.push({
+        type: "card.updated.dueDate.updated" as const,
+        cardId: result.id,
+        createdBy: userId,
+        fromStartDate: previousStartDate ?? undefined,
+        toStartDate: input.startDate ?? undefined,
+      });
+    }
+
+    if (
+      input.endDate !== undefined &&
+      previousEndDate?.getTime() !== input.endDate?.getTime()
     ) {
       let activityType:
         | "card.updated.dueDate.added"
         | "card.updated.dueDate.updated"
         | "card.updated.dueDate.removed";
 
-      if (!previousDueDate) {
+      if (!previousEndDate) {
         activityType = "card.updated.dueDate.added";
-      } else if (!input.dueDate) {
+      } else if (!input.endDate) {
         activityType = "card.updated.dueDate.removed";
       } else {
         activityType = "card.updated.dueDate.updated";
@@ -979,8 +1035,8 @@ export class CardService {
         type: activityType,
         cardId: result.id,
         createdBy: userId,
-        fromDueDate: previousDueDate ?? undefined,
-        toDueDate: input.dueDate ?? undefined,
+        fromEndDate: previousEndDate ?? undefined,
+        toEndDate: input.endDate ?? undefined,
       });
     }
 
@@ -1037,10 +1093,19 @@ export class CardService {
       };
     }
     if (
-      input.dueDate !== undefined &&
-      previousDueDate?.getTime() !== input.dueDate?.getTime()
+      input.startDate !== undefined &&
+      previousStartDate?.getTime() !== input.startDate?.getTime()
     ) {
-      webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
+      webhookChanges.startDate = {
+        from: previousStartDate,
+        to: input.startDate,
+      };
+    }
+    if (
+      input.endDate !== undefined &&
+      previousEndDate?.getTime() !== input.endDate?.getTime()
+    ) {
+      webhookChanges.endDate = { from: previousEndDate, to: input.endDate };
     }
     // newList is set exactly when listPublicId was given and resolved.
     const movedToList =
@@ -1068,7 +1133,8 @@ export class CardService {
           publicId: result.publicId,
           title: result.title,
           description: result.description,
-          dueDate: result.dueDate,
+          startDate: result.startDate,
+          endDate: result.endDate,
           listId: currentWebhookListPublicId,
         },
         {
@@ -1145,7 +1211,8 @@ export class CardService {
             publicId: fullCard.publicId,
             title: fullCard.title,
             description: fullCard.description,
-            dueDate: fullCard.dueDate,
+            startDate: fullCard.startDate,
+            endDate: fullCard.endDate,
             listId: fullCard.list.publicId,
           },
           {
@@ -1254,7 +1321,8 @@ export class CardService {
       listId: targetList.id,
       workspaceId: targetList.workspaceId,
       position: "end",
-      dueDate: sourceCard.dueDate ?? null,
+      startDate: sourceCard.startDate ?? null,
+      endDate: sourceCard.endDate ?? null,
     });
 
     if (input.index !== undefined && input.index >= 0) {

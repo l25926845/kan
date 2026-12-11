@@ -200,7 +200,7 @@ describe("ImportService.importTrelloBoards", () => {
     });
 
     const cards = vi.mocked(cardRepo.bulkCreate).mock.calls[0]?.[1];
-    expect(cards?.map((c) => [c.title, c.dueDate])).toEqual([
+    expect(cards?.map((c) => [c.title, c.endDate])).toEqual([
       ["First", new Date("2026-12-01T09:00:00.000Z")],
       ["Second", null],
     ]);
