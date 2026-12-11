@@ -128,6 +128,7 @@ export const getIdByPublicId = async (db: dbClient, boardPublicId: string) => {
       id: true,
       type: true,
       isArchived: true,
+      requireDates: true,
     },
     where: eq(boards.publicId, boardPublicId),
   });
@@ -247,6 +248,7 @@ export const getByPublicId = async (
       slug: true,
       visibility: true,
       isArchived: true,
+      requireDates: true,
     },
     with: {
       userFavorites: {
@@ -938,6 +940,7 @@ export const getBoardForMove = async (db: dbClient, boardPublicId: string) => {
       slug: true,
       type: true,
       isArchived: true,
+      requireDates: true,
       workspaceId: true,
       createdBy: true,
     },
