@@ -42,6 +42,7 @@ import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirm
 import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
 import Dropdown from "./components/Dropdown";
 import { DateRangeSelector } from "./components/DueDateSelector";
+import { StatusSelector } from "./components/StatusSelector";
 import LabelSelector from "./components/LabelSelector";
 import ListSelector from "./components/ListSelector";
 import {
@@ -145,6 +146,15 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           cardPublicId={cardId ?? ""}
           startDate={card?.startDate}
           endDate={card?.endDate}
+          isLoading={!card}
+          disabled={!canEdit}
+        />
+      </div>
+      <div className="mb-4 flex w-full flex-row">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Status`}</p>
+        <StatusSelector
+          cardPublicId={cardId ?? ""}
+          status={card?.status}
           isLoading={!card}
           disabled={!canEdit}
         />

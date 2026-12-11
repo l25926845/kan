@@ -165,6 +165,7 @@ export function NewCardForm({
               description: "",
               startDate: args.startDate?.toISOString() ?? null,
               endDate: args.endDate?.toISOString() ?? null,
+              status: "not_started" as const,
               cardNumber: null,
               comments: [],
               checklists: [],

@@ -231,6 +231,7 @@ describe("CardService.update", () => {
     description: null,
     startDate: null,
         endDate: null,
+    status: "not_started" as const,
     listId: 7,
     list: { publicId: "list_1234567", name: "To do" },
   };
@@ -241,6 +242,7 @@ describe("CardService.update", () => {
     description: null,
     startDate: null,
     endDate: new Date("2026-04-01T00:00:00.000Z"),
+    status: "not_started" as const,
   };
 
   beforeEach(() => {
@@ -515,11 +517,12 @@ describe("paused members", () => {
       publicId: "card_1234567",
       title: "Card",
       description: null,
-      startDate: null,
-        endDate: null,
-      listId: 7,
-      list: { publicId: "list_1234567", name: "To do" },
-    });
+    startDate: null,
+    endDate: null,
+    status: "not_started" as const,
+    listId: 7,
+    list: { publicId: "list_1234567", name: "To do" },
+  });
     const update = vi
       .spyOn(cardRepo, "update")
       .mockResolvedValue({ id: 5, publicId: "card_1234567" } as never);

@@ -4319,6 +4319,16 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "not_started",
+                          "in_progress",
+                          "pending_review",
+                          "completed",
+                          "blocked"
+                        ]
+                      },
                       "labels": {
                         "type": "array",
                         "items": {
@@ -4520,6 +4530,7 @@
                       "cardNumber",
                       "startDate",
                       "endDate",
+                      "status",
                       "labels",
                       "members",
                       "attachments",
@@ -4771,6 +4782,16 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "not_started",
+                          "in_progress",
+                          "pending_review",
+                          "completed",
+                          "blocked"
+                        ]
+                      },
                       "labels": {
                         "type": "array",
                         "items": {
@@ -4884,6 +4905,7 @@
                       "index",
                       "startDate",
                       "endDate",
+                      "status",
                       "labels",
                       "attachments",
                       "checklists",
@@ -5127,6 +5149,17 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "description": "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
             "nullable": true
+          },
+          "status": {
+            "description": "Card lifecycle status.",
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "pending_review",
+              "completed",
+              "blocked"
+            ]
           }
         },
         "required": [
@@ -5185,6 +5218,17 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "description": "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
             "nullable": true
+          },
+          "status": {
+            "description": "New card lifecycle status.",
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "pending_review",
+              "completed",
+              "blocked"
+            ]
           }
         }
       },
@@ -5347,6 +5391,16 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "pending_review",
+              "completed",
+              "blocked"
+            ]
           },
           "createdBy": {
             "type": "string",
@@ -5916,6 +5970,7 @@
           "index",
           "startDate",
           "endDate",
+          "status",
           "createdBy",
           "labels",
           "attachments",

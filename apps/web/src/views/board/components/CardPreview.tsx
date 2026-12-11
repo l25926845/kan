@@ -22,6 +22,7 @@ export default function CardPreview({ card, cardPrefix }: CardPreviewProps) {
       attachments={card.attachments}
       startDate={card.startDate ?? null}
       endDate={card.endDate ?? null}
+      status={card.status}
     />
   );
 }

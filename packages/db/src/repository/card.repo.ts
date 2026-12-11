@@ -387,6 +387,7 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       listId: true,
       startDate: true,
       endDate: true,
+      status: true,
     },
     with: {
       list: {

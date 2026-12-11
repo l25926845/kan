@@ -1,7 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
-import { memberStatuses } from "@kan/db/schema";
+import { cardStatuses, memberStatuses } from "@kan/db/schema";
 
 const slugSchema = z
   .string()
@@ -99,6 +99,7 @@ const boardDetailCardSchema = z.object({
   cardNumber: z.number().nullable(),
   startDate: z.iso.datetime().nullable(),
   endDate: z.iso.datetime().nullable(),
+  status: z.enum(cardStatuses),
   labels: z.array(labelSchema),
   members: z.array(
     z.object({
@@ -202,6 +203,7 @@ export const BoardBySlugSchema = z.object({
           index: z.number(),
           startDate: z.iso.datetime().nullable(),
           endDate: z.iso.datetime().nullable(),
+          status: z.enum(cardStatuses),
           labels: z.array(labelSchema),
           attachments: z.array(z.object({ publicId: z.string() })),
           checklists: z.array(checklistSchema),

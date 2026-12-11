@@ -14,6 +14,40 @@ import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { getAvatarUrl } from "~/utils/helpers";
 
+const cardStatusMeta: Record<
+  string,
+  { label: string; className: string; dot: string }
+> = {
+  not_started: {
+    label: "未开始",
+    className:
+      "bg-light-200 text-light-700 dark:bg-dark-300 dark:text-dark-800",
+    dot: "bg-light-400 dark:bg-dark-500",
+  },
+  in_progress: {
+    label: "进行中",
+    className: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
+    dot: "bg-blue-500",
+  },
+  pending_review: {
+    label: "待评审",
+    className:
+      "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
+    dot: "bg-amber-500",
+  },
+  completed: {
+    label: "已完成",
+    className:
+      "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+    dot: "bg-emerald-500",
+  },
+  blocked: {
+    label: "已阻塞",
+    className: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
+    dot: "bg-red-500",
+  },
+};
+
 const Card = ({
   title,
   ticketNumber,
@@ -26,6 +60,7 @@ const Card = ({
   attachments,
   startDate,
   endDate,
+  status,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -58,6 +93,7 @@ const Card = ({
   attachments: { publicId: string }[];
   startDate?: string | null;
   endDate?: string | null;
+  status?: string;
 }) => {
   const { dateLocale } = useLocalisation();
   const startDateIso = startDate;
@@ -144,6 +180,19 @@ const Card = ({
                         })}
                   </span>
                 </div>
+              )}
+              {status && cardStatusMeta[status] && (
+                <span
+                  className={twMerge(
+                    "flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                    cardStatusMeta[status].className,
+                  )}
+                >
+                  <span
+                    className={`size-1.5 rounded-full ${cardStatusMeta[status].dot}`}
+                  />
+                  {cardStatusMeta[status].label}
+                </span>
               )}
               {cardSummary.hasComments && (
                 <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">

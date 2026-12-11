@@ -60,7 +60,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        344
+        354
       ]
     ],
     "translation": "{0} | {1}"
@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        574
+        575
       ]
     ],
     "translation": "{0} étiquettes"
@@ -499,7 +499,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        503
+        513
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -1490,11 +1490,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        638
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        638
+        639
       ]
     ],
     "translation": "Joindre des fichiers"
@@ -1781,7 +1781,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        344
+        354
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2631,7 +2631,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        344
+        354
       ]
     ],
     "translation": "Carte"
@@ -2683,11 +2683,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        407
+        417
       ],
       [
         "src/views/card/index.tsx",
-        444
+        454
       ]
     ],
     "translation": "Carte introuvable"
@@ -2711,7 +2711,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        442
+        443
       ]
     ],
     "translation": "Titre de la carte"
@@ -2987,7 +2987,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        398
+        408
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3577,7 +3577,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        669
+        670
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3605,7 +3605,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        679
+        680
       ]
     ],
     "translation": "Créer une carte"
@@ -3697,7 +3697,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        536
+        537
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4017,7 +4017,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        143
+        144
       ]
     ],
     "translation": ""
@@ -4594,7 +4594,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        591
+        592
       ]
     ],
     "translation": "Date d'échéance"
@@ -6862,7 +6862,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        540
+        541
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -6870,7 +6870,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        123
+        124
       ]
     ],
     "translation": "Étiquettes"
@@ -7114,7 +7114,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        114
+        115
       ]
     ],
     "translation": "Liste"
@@ -7494,7 +7494,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        498
+        499
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -7502,7 +7502,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        133
+        134
       ],
       [
         "src/views/members/index.tsx",
@@ -7840,7 +7840,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        425
+        426
       ]
     ],
     "translation": "Nouvelle carte"
@@ -8909,7 +8909,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        215
+        216
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9025,11 +9025,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        234
+        244
       ],
       [
         "src/views/card/index.tsx",
-        248
+        258
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9482,7 +9482,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        656
+        657
       ]
     ],
     "translation": "Supprimer le fichier"
@@ -10359,6 +10359,18 @@
     ],
     "translation": ""
   },
+  "8enUYo": {
+    "message": "Set status",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/StatusSelector.tsx",
+        118
+      ]
+    ],
+    "translation": ""
+  },
   "Eit43O": {
     "message": "set the due date",
     "placeholders": {},
@@ -10772,7 +10784,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        345
+        346
       ]
     ],
     "translation": "Certaines pièces jointes ont échoué"
@@ -10913,6 +10925,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/index.tsx",
+        154
+      ],
       [
         "src/views/settings/components/WebhookList.tsx",
         235
@@ -11368,7 +11384,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        346
+        347
       ]
     ],
     "translation": "La carte a été créée, mais {failedCount} pièce(s) jointe(s) sur {0} n'a/ont pas pu être téléchargée(s)."
@@ -11736,7 +11752,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        214
+        215
       ]
     ],
     "translation": "Titre"
@@ -11928,7 +11944,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        247
+        257
       ]
     ],
     "translation": "Impossible d'ajouter l'étiquette"
@@ -12004,7 +12020,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        212
+        213
       ]
     ],
     "translation": "Impossible de créer la carte"
@@ -12316,7 +12332,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        233
+        243
       ]
     ],
     "translation": "Impossible de mettre à jour la carte"

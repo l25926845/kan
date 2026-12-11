@@ -14,6 +14,7 @@ export interface UpdateCardInput {
   listPublicId?: string;
   startDate?: Date | null;
   endDate?: Date | null;
+  status?: "not_started" | "in_progress" | "pending_review" | "completed" | "blocked";
 }
 
 export const updateCardFromInput = async ({
@@ -35,6 +36,7 @@ export interface CreateCardInput {
   position: "start" | "end";
   startDate?: Date | null;
   endDate?: Date | null;
+  status?: "not_started" | "in_progress" | "pending_review" | "completed" | "blocked";
 }
 
 export const createCardFromInput = async ({

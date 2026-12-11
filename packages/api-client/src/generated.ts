@@ -183,6 +183,17 @@ export type BoardDetailDtoOutputLabelsItem = {
   colourCode: string | null;
 };
 
+export type BoardDetailDtoOutputListsItemCardsItemStatus = typeof BoardDetailDtoOutputListsItemCardsItemStatus[keyof typeof BoardDetailDtoOutputListsItemCardsItemStatus];
+
+
+export const BoardDetailDtoOutputListsItemCardsItemStatus = {
+  not_started: 'not_started',
+  in_progress: 'in_progress',
+  pending_review: 'pending_review',
+  completed: 'completed',
+  blocked: 'blocked',
+} as const;
+
 export type BoardDetailDtoOutputListsItemCardsItemLabelsItem = {
   publicId: string;
   name: string;
@@ -279,6 +290,7 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   endDate: string | null;
+  status: BoardDetailDtoOutputListsItemCardsItemStatus;
   labels: BoardDetailDtoOutputListsItemCardsItemLabelsItem[];
   members: BoardDetailDtoOutputListsItemCardsItemMembersItem[];
   attachments: BoardDetailDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -392,6 +404,17 @@ export type BoardBySlugDtoOutputLabelsItem = {
   colourCode: string | null;
 };
 
+export type BoardBySlugDtoOutputListsItemCardsItemStatus = typeof BoardBySlugDtoOutputListsItemCardsItemStatus[keyof typeof BoardBySlugDtoOutputListsItemCardsItemStatus];
+
+
+export const BoardBySlugDtoOutputListsItemCardsItemStatus = {
+  not_started: 'not_started',
+  in_progress: 'in_progress',
+  pending_review: 'pending_review',
+  completed: 'completed',
+  blocked: 'blocked',
+} as const;
+
 export type BoardBySlugDtoOutputListsItemCardsItemLabelsItem = {
   publicId: string;
   name: string;
@@ -437,6 +460,7 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   endDate: string | null;
+  status: BoardBySlugDtoOutputListsItemCardsItemStatus;
   labels: BoardBySlugDtoOutputListsItemCardsItemLabelsItem[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
   checklists: BoardBySlugDtoOutputListsItemCardsItemChecklistsItem[];
@@ -564,6 +588,20 @@ export const CreateCardDtoPosition = {
   end: 'end',
 } as const;
 
+/**
+ * Card lifecycle status.
+ */
+export type CreateCardDtoStatus = typeof CreateCardDtoStatus[keyof typeof CreateCardDtoStatus];
+
+
+export const CreateCardDtoStatus = {
+  not_started: 'not_started',
+  in_progress: 'in_progress',
+  pending_review: 'pending_review',
+  completed: 'completed',
+  blocked: 'blocked',
+} as const;
+
 export interface CreateCardDto {
   /**
      * Card title.
@@ -605,11 +643,27 @@ export interface CreateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   endDate?: string | null;
+  /** Card lifecycle status. */
+  status?: CreateCardDtoStatus;
 }
 
 export interface PublicIdResponseDtoOutput {
   publicId: string;
 }
+
+/**
+ * New card lifecycle status.
+ */
+export type UpdateCardDtoStatus = typeof UpdateCardDtoStatus[keyof typeof UpdateCardDtoStatus];
+
+
+export const UpdateCardDtoStatus = {
+  not_started: 'not_started',
+  in_progress: 'in_progress',
+  pending_review: 'pending_review',
+  completed: 'completed',
+  blocked: 'blocked',
+} as const;
 
 export interface UpdateCardDto {
   /**
@@ -639,6 +693,8 @@ export interface UpdateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   endDate?: string | null;
+  /** New card lifecycle status. */
+  status?: UpdateCardDtoStatus;
 }
 
 export interface CardUpdateResponseDtoOutput {
@@ -704,6 +760,17 @@ export interface ToggleLabelResponseDtoOutput {
 export interface ToggleMemberResponseDtoOutput {
   newMember: boolean;
 }
+
+export type CardDetailDtoOutputStatus = typeof CardDetailDtoOutputStatus[keyof typeof CardDetailDtoOutputStatus];
+
+
+export const CardDetailDtoOutputStatus = {
+  not_started: 'not_started',
+  in_progress: 'in_progress',
+  pending_review: 'pending_review',
+  completed: 'completed',
+  blocked: 'blocked',
+} as const;
 
 export type CardDetailDtoOutputLabelsItem = {
   publicId: string;
@@ -973,6 +1040,7 @@ export interface CardDetailDtoOutput {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   endDate: string | null;
+  status: CardDetailDtoOutputStatus;
   /** @nullable */
   createdBy: string | null;
   labels: CardDetailDtoOutputLabelsItem[];

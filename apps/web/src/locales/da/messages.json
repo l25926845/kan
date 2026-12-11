@@ -60,7 +60,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        344
+        354
       ]
     ],
     "translation": "{0} | {1}"
@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        574
+        575
       ]
     ],
     "translation": "{0} etiketter"
@@ -499,7 +499,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        503
+        513
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -1490,11 +1490,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        638
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        638
+        639
       ]
     ],
     "translation": ""
@@ -1781,7 +1781,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        344
+        354
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2631,7 +2631,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        344
+        354
       ]
     ],
     "translation": "Kort"
@@ -2683,11 +2683,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        407
+        417
       ],
       [
         "src/views/card/index.tsx",
-        444
+        454
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -2711,7 +2711,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        442
+        443
       ]
     ],
     "translation": "Korttitel"
@@ -2987,7 +2987,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        398
+        408
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3564,7 +3564,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        669
+        670
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3592,7 +3592,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        679
+        680
       ]
     ],
     "translation": "Opret kort"
@@ -3684,7 +3684,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        536
+        537
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -3991,7 +3991,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        143
+        144
       ]
     ],
     "translation": ""
@@ -4555,7 +4555,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        591
+        592
       ]
     ],
     "translation": "Forfaldsdato"
@@ -6797,7 +6797,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        540
+        541
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -6805,7 +6805,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        123
+        124
       ]
     ],
     "translation": "Etiketter"
@@ -7036,7 +7036,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        114
+        115
       ]
     ],
     "translation": "Liste"
@@ -7416,7 +7416,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        498
+        499
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -7424,7 +7424,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        133
+        134
       ],
       [
         "src/views/members/index.tsx",
@@ -7762,7 +7762,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        425
+        426
       ]
     ],
     "translation": "Nyt kort"
@@ -8831,7 +8831,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        215
+        216
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -8947,11 +8947,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        234
+        244
       ],
       [
         "src/views/card/index.tsx",
-        248
+        258
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9404,7 +9404,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        656
+        657
       ]
     ],
     "translation": ""
@@ -10281,6 +10281,18 @@
     ],
     "translation": ""
   },
+  "8enUYo": {
+    "message": "Set status",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/StatusSelector.tsx",
+        118
+      ]
+    ],
+    "translation": ""
+  },
   "Eit43O": {
     "message": "set the due date",
     "placeholders": {},
@@ -10694,7 +10706,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        345
+        346
       ]
     ],
     "translation": ""
@@ -10835,6 +10847,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/index.tsx",
+        154
+      ],
       [
         "src/views/settings/components/WebhookList.tsx",
         235
@@ -11290,7 +11306,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        346
+        347
       ]
     ],
     "translation": ""
@@ -11658,7 +11674,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        214
+        215
       ]
     ],
     "translation": "Titel"
@@ -11850,7 +11866,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        247
+        257
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -11926,7 +11942,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        212
+        213
       ]
     ],
     "translation": "Kunne ikke oprette kort"
@@ -12238,7 +12254,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        233
+        243
       ]
     ],
     "translation": "Kunne ikke opdatere kort"

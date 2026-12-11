@@ -1,7 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
-import { memberStatuses } from "@kan/db/schema";
+import { cardStatuses, memberStatuses } from "@kan/db/schema";
 
 const isoDate = z.iso.datetime();
 // Request dates arrive as ISO strings; the service works with Dates.
@@ -83,6 +83,10 @@ export const CreateCardSchema = z.object({
   endDate: endDateInput.describe(
     "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
   ),
+  status: z
+    .enum(cardStatuses)
+    .optional()
+    .describe("Card lifecycle status."),
 });
 
 export class CreateCardDto extends createZodDto(CreateCardSchema) {}
@@ -118,6 +122,10 @@ export const UpdateCardSchema = z.object({
   endDate: endDateInput.describe(
     "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
   ),
+  status: z
+    .enum(cardStatuses)
+    .optional()
+    .describe("New card lifecycle status."),
 });
 
 export class UpdateCardDto extends createZodDto(UpdateCardSchema) {}
@@ -206,6 +214,7 @@ export const CardDetailSchema = z.object({
   index: z.number(),
   startDate: isoDate.nullable(),
   endDate: isoDate.nullable(),
+  status: z.enum(cardStatuses),
   createdBy: z.string().nullable(),
   labels: z.array(labelSchema),
   attachments: z.array(

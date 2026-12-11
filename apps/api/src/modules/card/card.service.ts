@@ -7,6 +7,7 @@ import {
 } from "@nestjs/common";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
+import type { CardStatus } from "@kan/db/schema";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
@@ -49,6 +50,7 @@ export class CardService {
     position: "start" | "end";
     startDate?: Date | null;
     endDate?: Date | null;
+    status?: CardStatus;
     userId: string;
     userName: string;
   }) {
@@ -155,7 +157,8 @@ export class CardService {
       workspaceId: list.workspaceId,
       position: input.position,
       startDate: input.startDate ?? null,
-          endDate: input.endDate ?? null,
+      endDate: input.endDate ?? null,
+      status: input.status,
     });
 
     const newCardId = newCard.id;
@@ -819,6 +822,7 @@ export class CardService {
     listPublicId?: string;
     startDate?: Date | null;
     endDate?: Date | null;
+    status?: CardStatus;
     userId: string;
     userName: string;
   }) {
@@ -942,7 +946,8 @@ export class CardService {
       input.title ||
       normalizedDescription !== undefined ||
       input.startDate !== undefined ||
-      input.endDate !== undefined
+      input.endDate !== undefined ||
+      input.status !== undefined
     ) {
       result = await cardRepo.update(
         db,
@@ -953,6 +958,7 @@ export class CardService {
           }),
           ...(input.startDate !== undefined && { startDate: input.startDate }),
           ...(input.endDate !== undefined && { endDate: input.endDate }),
+          ...(input.status !== undefined && { status: input.status }),
         },
         { cardPublicId: input.cardPublicId },
       );
@@ -1040,6 +1046,17 @@ export class CardService {
       });
     }
 
+    if (
+      input.status !== undefined &&
+      existingCard.status !== input.status
+    ) {
+      activities.push({
+        type: "card.updated.status" as const,
+        cardId: result.id,
+        createdBy: userId,
+      });
+    }
+
     if (newListId && existingCard.listId !== newListId) {
       activities.push({
         type: "card.updated.list" as const,
@@ -1106,6 +1123,9 @@ export class CardService {
       previousEndDate?.getTime() !== input.endDate?.getTime()
     ) {
       webhookChanges.endDate = { from: previousEndDate, to: input.endDate };
+    }
+    if (input.status !== undefined && existingCard.status !== input.status) {
+      webhookChanges.status = { from: existingCard.status, to: input.status };
     }
     // newList is set exactly when listPublicId was given and resolved.
     const movedToList =
@@ -1323,6 +1343,7 @@ export class CardService {
       position: "end",
       startDate: sourceCard.startDate ?? null,
       endDate: sourceCard.endDate ?? null,
+      status: sourceCard.status ?? "not_started",
     });
 
     if (input.index !== undefined && input.index >= 0) {
