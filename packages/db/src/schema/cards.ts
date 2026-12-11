@@ -79,7 +79,8 @@ export const cards = pgTable(
     importId: bigint("importId", { mode: "number" }).references(
       () => imports.id,
     ),
-    dueDate: timestamp("dueDate"),
+    startDate: timestamp("startDate"),
+    endDate: timestamp("endDate"),
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),
