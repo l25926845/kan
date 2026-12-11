@@ -1,4 +1,5 @@
-import { useRouter } from "next/router";
+import {
+  useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
   HiArrowRightOnRectangle,
@@ -10,6 +11,9 @@ import {
   HiOutlineTrash,
   HiOutlineUserGroup,
   HiStar,
+} from "react-icons/hi2";
+import {
+  HiOutlineCalendar,
 } from "react-icons/hi2";
 import { IoArchiveOutline } from "react-icons/io5";
 
@@ -31,16 +35,18 @@ export default function BoardDropdown({
   workspaceSlug,
   boardSlug,
   visibility,
+  requireDates,
 }: {
   isTemplate: boolean;
   isLoading: boolean;
-  boardPublicId: string;
   isArchived?: boolean;
+  boardPublicId: string;
   isFavorite?: boolean;
   boardName?: string;
   workspaceSlug?: string;
   boardSlug?: string;
   visibility?: string;
+  requireDates?: boolean;
 }) {
   const router = useRouter();
   const { openModal } = useModal();
@@ -191,6 +197,19 @@ export default function BoardDropdown({
             icon: (
               <HiArrowRightOnRectangle className="h-[16px] w-[16px] text-dark-900" />
             ),
+          },
+        ]
+      : []),
+    ...(!isTemplate && canEditBoard
+      ? [
+          {
+            label: requireDates ? t`Dates required: on` : t`Dates required: off`,
+            action: () =>
+              updateBoard.mutate({
+                boardPublicId,
+                data: { requireDates: !requireDates },
+              }),
+            icon: <HiOutlineCalendar className="h-[16px] w-[16px] text-dark-900" />,
           },
         ]
       : []),

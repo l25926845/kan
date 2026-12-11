@@ -12,15 +12,19 @@ export interface UpdateCardInput {
   description?: string;
   index?: number;
   listPublicId?: string;
-  dueDate?: Date | null;
+  startDate?: Date | null;
+  endDate?: Date | null;
 }
 
 export const updateCardFromInput = async ({
   cardPublicId,
-  dueDate,
   ...fields
 }: UpdateCardInput) =>
-  (await updateCard(cardPublicId, { ...fields, dueDate: toIso(dueDate) })).data;
+  (await updateCard(cardPublicId, {
+    ...fields,
+    startDate: toIso(fields.startDate),
+    endDate: toIso(fields.endDate),
+  })).data;
 
 export interface CreateCardInput {
   title: string;
@@ -29,11 +33,15 @@ export interface CreateCardInput {
   labelPublicIds: string[];
   memberPublicIds: string[];
   position: "start" | "end";
-  dueDate?: Date | null;
+  startDate?: Date | null;
+  endDate?: Date | null;
 }
 
 export const createCardFromInput = async ({
-  dueDate,
   ...fields
 }: CreateCardInput) =>
-  (await createCard({ ...fields, dueDate: toIso(dueDate) })).data;
+  (await createCard({
+    ...fields,
+    startDate: toIso(fields.startDate),
+    endDate: toIso(fields.endDate),
+  })).data;

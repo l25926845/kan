@@ -60,7 +60,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        343
+        344
       ]
     ],
     "translation": "{0} | {1}"
@@ -92,7 +92,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        468
+        480
       ]
     ],
     "translation": "{0} 张卡片到期"
@@ -108,7 +108,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        80
       ]
     ],
     "translation": "{0} 已添加到你的收藏。"
@@ -124,7 +124,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        75
+        81
       ]
     ],
     "translation": "{0} 已从你的收藏中移除。"
@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        573
+        574
       ]
     ],
     "translation": "{0} 个标签"
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        922
+        925
       ]
     ],
     "translation": "未找到 {0}"
@@ -265,7 +265,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        403
+        415
       ]
     ],
     "translation": "另有 {overflowCount} 项"
@@ -369,7 +369,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        570
       ]
     ],
     "translation": "14 天免费试用 · 随时取消"
@@ -499,7 +499,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        502
+        503
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -587,7 +587,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        499
+        511
       ],
       [
         "src/views/board/components/List.tsx",
@@ -711,7 +711,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        198
+        217
       ]
     ],
     "translation": "添加到收藏"
@@ -878,7 +878,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        71
+        77
       ]
     ],
     "translation": "已添加到收藏"
@@ -1286,7 +1286,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        178
+        184
       ]
     ],
     "translation": "归档看板"
@@ -1490,11 +1490,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        636
+        637
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        638
       ]
     ],
     "translation": "附加文件"
@@ -1773,7 +1773,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        894
+        897
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1781,7 +1781,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        343
+        344
       ],
       [
         "src/views/public/board/index.tsx",
@@ -1810,7 +1810,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        60
+        66
       ]
     ],
     "translation": "看板已归档"
@@ -1834,7 +1834,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        147
+        153
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1878,7 +1878,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        912
+        915
       ]
     ],
     "translation": "看板名称"
@@ -1926,7 +1926,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        246
       ]
     ],
     "translation": "看板选项"
@@ -1950,7 +1950,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        61
+        67
       ]
     ],
     "translation": "看板已取消归档"
@@ -1986,7 +1986,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        120
+        126
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2586,6 +2586,10 @@
         81
       ],
       [
+        "src/views/card/components/DueDateSelector.tsx",
+        188
+      ],
+      [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
         64
       ],
@@ -2627,7 +2631,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        343
+        344
       ]
     ],
     "translation": "卡片"
@@ -2679,11 +2683,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        406
+        407
       ],
       [
         "src/views/card/index.tsx",
-        443
+        444
       ]
     ],
     "translation": "未找到卡片"
@@ -2707,7 +2711,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        441
+        442
       ]
     ],
     "translation": "卡片标题"
@@ -2719,7 +2723,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        458
+        461
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2983,7 +2987,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        397
+        398
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3445,7 +3449,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        131
+        137
       ]
     ],
     "translation": "复制看板链接"
@@ -3517,7 +3521,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        138
+        144
       ]
     ],
     "translation": "复制公开链接"
@@ -3573,7 +3577,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        668
+        669
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3601,7 +3605,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        678
+        679
       ]
     ],
     "translation": "创建卡片"
@@ -3693,7 +3697,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        535
+        536
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -3713,7 +3717,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1053
+        1056
       ]
     ],
     "translation": "新建列表"
@@ -4006,6 +4010,42 @@
     ],
     "translation": "深色"
   },
+  "UDI8Ls": {
+    "message": "Dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        143
+      ]
+    ],
+    "translation": "日期"
+  },
+  "PYzZxk": {
+    "message": "Dates required: off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        206
+      ]
+    ],
+    "translation": "日期必填：关"
+  },
+  "nJpICA": {
+    "message": "Dates required: on",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        206
+      ]
+    ],
+    "translation": "日期必填：开"
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -4113,7 +4153,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        209
+        228
       ]
     ],
     "translation": "删除看板"
@@ -4177,7 +4217,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        209
+        228
       ]
     ],
     "translation": "删除模板"
@@ -4494,7 +4534,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDueDateModal.tsx",
-        39
+        40
       ],
       [
         "src/views/board/components/CardContextLabelsModal.tsx",
@@ -4554,11 +4594,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        590
-      ],
-      [
-        "src/views/card/index.tsx",
-        143
+        591
       ]
     ],
     "translation": "截止日期"
@@ -4678,7 +4714,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        169
+        175
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -4838,6 +4874,18 @@
       ]
     ],
     "translation": "邮箱可见性"
+  },
+  "GSViVp": {
+    "message": "End date must not be before start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        203
+      ]
+    ],
+    "translation": "结束日期不能早于开始日期"
   },
   "bFREhu": {
     "message": "End of list",
@@ -5868,7 +5916,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1035
+        1038
       ]
     ],
     "translation": "通过创建一个新列表开始使用"
@@ -6814,7 +6862,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        539
+        540
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -7034,11 +7082,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        104
+        110
       ],
       [
         "src/views/board/index.tsx",
-        456
+        459
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7274,7 +7322,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        158
+        164
       ]
     ],
     "translation": "设为模板"
@@ -7446,7 +7494,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        497
+        498
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -7610,7 +7658,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        189
+        195
       ]
     ],
     "translation": "移动到工作区"
@@ -7736,7 +7784,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        549
+        561
       ]
     ],
     "translation": "再也不会错过任何截止事项"
@@ -7792,7 +7840,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        424
+        425
       ]
     ],
     "translation": "新建卡片"
@@ -7844,7 +7892,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        977
+        980
       ]
     ],
     "translation": "新建列表"
@@ -7940,7 +7988,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        319
+        331
       ]
     ],
     "translation": "下个月"
@@ -8016,7 +8064,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        505
+        517
       ]
     ],
     "translation": "没有到期卡片"
@@ -8101,7 +8149,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1031
+        1034
       ]
     ],
     "translation": "没有列表"
@@ -8113,7 +8161,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1036
+        1039
       ]
     ],
     "translation": "尚未创建任何列表"
@@ -8857,11 +8905,11 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        83
+        89
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        214
+        215
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -8889,7 +8937,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        408
+        411
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -8949,7 +8997,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        80
+        100
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -8977,11 +9025,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        233
+        234
       ],
       [
         "src/views/card/index.tsx",
-        247
+        248
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9077,7 +9125,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        109
+        115
       ],
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
@@ -9089,7 +9137,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        465
+        468
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9133,7 +9181,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        302
+        314
       ]
     ],
     "translation": "上个月"
@@ -9306,7 +9354,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        126
+        132
       ]
     ],
     "translation": "公开看板链接已复制到剪贴板"
@@ -9434,7 +9482,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        655
+        656
       ]
     ],
     "translation": "移除文件"
@@ -9458,7 +9506,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        198
+        217
       ]
     ],
     "translation": "从收藏中移除"
@@ -9553,7 +9601,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        72
+        78
       ]
     ],
     "translation": "已从收藏中移除"
@@ -9865,6 +9913,10 @@
         207
       ],
       [
+        "src/views/card/components/DueDateSelector.tsx",
+        181
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
         279
       ]
@@ -10014,7 +10066,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        552
+        564
       ]
     ],
     "translation": "按月查看你的全部卡片，拖放即可重新安排时间。付费方案可用。"
@@ -10235,25 +10287,41 @@
     ],
     "translation": "设置密码以启用密码登录。"
   },
-  "8AbRER": {
-    "message": "Set due date",
+  "LepgJE": {
+    "message": "Set dates",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/board/components/CardContextDueDateModal.tsx",
         23
-      ],
+      ]
+    ],
+    "translation": "设置日期"
+  },
+  "8AbRER": {
+    "message": "Set due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
         57
-      ],
-      [
-        "src/views/card/components/DueDateSelector.tsx",
-        137
       ]
     ],
     "translation": "设置截止日期"
+  },
+  "Rg0Ad8": {
+    "message": "Set end date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        200
+      ]
+    ],
+    "translation": "设置结束日期"
   },
   "2gHjVM": {
     "message": "Set Password",
@@ -10278,6 +10346,18 @@
       ]
     ],
     "translation": "设置密码"
+  },
+  "bPoqDk": {
+    "message": "Set start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        199
+      ]
+    ],
+    "translation": "设置开始日期"
   },
   "Eit43O": {
     "message": "set the due date",
@@ -10692,7 +10772,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        344
+        345
       ]
     ],
     "translation": "部分附件上传失败"
@@ -11020,11 +11100,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        894
+        897
       ],
       [
         "src/views/board/index.tsx",
-        931
+        934
       ]
     ],
     "translation": "模板"
@@ -11084,7 +11164,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        119
+        125
       ]
     ],
     "translation": "模板链接已复制到剪贴板"
@@ -11229,7 +11309,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        69
       ]
     ],
     "translation": "看板已归档。"
@@ -11257,7 +11337,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        64
+        70
       ]
     ],
     "translation": "看板已取消归档。"
@@ -11288,7 +11368,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        345
+        346
       ]
     ],
     "translation": "卡片已创建，但 {0} 个附件中有 {failedCount} 个未能上传。"
@@ -11656,7 +11736,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        213
+        214
       ]
     ],
     "translation": "标题"
@@ -11696,7 +11776,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        314
+        326
       ]
     ],
     "translation": "今天"
@@ -11848,7 +11928,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        246
+        247
       ]
     ],
     "translation": "无法添加标签"
@@ -11896,11 +11976,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        108
+        114
       ],
       [
         "src/views/board/index.tsx",
-        463
+        466
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -11924,7 +12004,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        211
+        212
       ]
     ],
     "translation": "无法创建卡片"
@@ -12196,7 +12276,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        82
+        88
       ]
     ],
     "translation": "无法更新看板"
@@ -12236,7 +12316,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        232
+        233
       ]
     ],
     "translation": "无法更新卡片"
@@ -12277,6 +12357,22 @@
     ],
     "translation": "无法更新评论"
   },
+  "_YgeAA": {
+    "message": "Unable to update dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        410
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        99
+      ]
+    ],
+    "translation": "无法更新日期"
+  },
   "C56tim": {
     "message": "Unable to update due date",
     "placeholders": {},
@@ -12291,7 +12387,8 @@
         79
       ]
     ],
-    "translation": "无法更新截止日期"
+    "translation": "无法更新截止日期",
+    "obsolete": true
   },
   "delOXn": {
     "message": "Unable to update labels",
@@ -12384,7 +12481,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        178
+        184
       ]
     ],
     "translation": "取消归档看板"
@@ -12731,7 +12828,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        555
+        567
       ],
       [
         "src/views/members/index.tsx",
@@ -13753,11 +13850,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        965
+        968
       ],
       [
         "src/views/board/index.tsx",
-        1042
+        1045
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

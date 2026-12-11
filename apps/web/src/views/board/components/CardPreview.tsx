@@ -20,7 +20,8 @@ export default function CardPreview({ card, cardPrefix }: CardPreviewProps) {
       description={card.description ?? null}
       comments={card.comments}
       attachments={card.attachments}
-      dueDate={card.dueDate ?? null}
+      startDate={card.startDate ?? null}
+      endDate={card.endDate ?? null}
     />
   );
 }

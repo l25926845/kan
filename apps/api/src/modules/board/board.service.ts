@@ -418,6 +418,7 @@ export class BoardService {
     visibility?: "public" | "private";
     favorite?: boolean;
     isArchived?: boolean;
+    requireDates?: boolean;
     userId: string;
   }) {
     const { userId } = input;
@@ -454,7 +455,8 @@ export class BoardService {
       input.name !== undefined ||
       input.slug !== undefined ||
       input.visibility !== undefined ||
-      input.isArchived !== undefined;
+      input.isArchived !== undefined ||
+      input.requireDates !== undefined;
 
     if (!hasOtherUpdates) {
       // Only favorite was updated, return success
@@ -481,6 +483,7 @@ export class BoardService {
       boardPublicId: input.boardPublicId,
       visibility: input.visibility,
       isArchived: input.isArchived,
+      requireDates: input.requireDates,
     });
 
     if (!result)

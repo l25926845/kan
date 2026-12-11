@@ -134,6 +134,7 @@ export const BoardDetailSchema = z.object({
   slug: z.string(),
   visibility: z.enum(["private", "public"]),
   isArchived: z.boolean(),
+  requireDates: z.boolean(),
   favorite: z.boolean(),
   assignedMemberPublicIds: z
     .array(z.string())
@@ -273,6 +274,12 @@ export const UpdateBoardSchema = z.object({
     .boolean()
     .optional()
     .describe("Archive (true) or restore (false) the board."),
+  requireDates: z
+    .boolean()
+    .optional()
+    .describe(
+      "When true, every card on this board must have a date range (project boards).",
+    ),
 });
 
 export class UpdateBoardDto extends createZodDto(UpdateBoardSchema) {}

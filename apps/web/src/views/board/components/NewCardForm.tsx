@@ -36,7 +36,7 @@ import { uploadFile } from "~/utils/uploadFile";
 
 type NewCardFormInput = CreateCardInput & {
   isCreateAnotherEnabled: boolean;
-  dueDate?: Date | null;
+  endDate?: Date | null;
 };
 
 interface QueryParams {
@@ -52,7 +52,7 @@ interface NewCardFormProps {
   boardData?: BoardDetail;
   listPublicId: string;
   queryParams: QueryParams;
-  initialDueDate?: Date | null;
+  initialEndDate?: Date | null;
 }
 
 export function NewCardForm({
@@ -60,7 +60,7 @@ export function NewCardForm({
   boardData,
   listPublicId,
   queryParams,
-  initialDueDate = null,
+  initialEndDate = null,
 }: NewCardFormProps) {
   const { showPopup } = usePopup();
   const { workspace } = useWorkspace();
@@ -79,7 +79,7 @@ export function NewCardForm({
       memberPublicIds: [],
       isCreateAnotherEnabled: false,
       position: "start",
-      dueDate: initialDueDate,
+      endDate: initialEndDate,
     },
     resetOnClose: true,
   });
@@ -95,7 +95,7 @@ export function NewCardForm({
   const position = watch("position");
   const title = watch("title");
   const description = watch("description");
-  const dueDate = watch("dueDate");
+  const endDate = watch("endDate");
   const [isDateSelectorOpen, setIsDateSelectorOpen] = useState(false);
 
   // Files queued for upload after the card is created. Kept outside of
@@ -163,7 +163,8 @@ export function NewCardForm({
               title: args.title,
               listId: 2,
               description: "",
-              dueDate: args.dueDate?.toISOString() ?? null,
+              startDate: args.startDate?.toISOString() ?? null,
+              endDate: args.endDate?.toISOString() ?? null,
               cardNumber: null,
               comments: [],
               checklists: [],
@@ -230,7 +231,7 @@ export function NewCardForm({
           memberPublicIds: [],
           isCreateAnotherEnabled,
           position,
-          dueDate: null,
+          endDate: null,
         };
         reset(newFormState);
         saveFormState(newFormState);
@@ -326,7 +327,7 @@ export function NewCardForm({
         labelPublicIds: data.labelPublicIds,
         memberPublicIds: data.memberPublicIds,
         position: data.position,
-        dueDate: data.dueDate ?? null,
+        endDate: data.endDate ?? null,
       });
     } catch {
       // onError already surfaced the failure; keep the files queued for retry.
@@ -584,8 +585,8 @@ export function NewCardForm({
               onClick={() => setIsDateSelectorOpen(!isDateSelectorOpen)}
               className="flex h-full w-full items-center rounded-[5px] border border-light-600 bg-light-200 px-2 py-1 text-left text-xs text-light-800 hover:bg-light-300 dark:border-dark-600 dark:bg-dark-400 dark:text-dark-1000 dark:hover:bg-dark-500"
             >
-              {dueDate ? (
-                <span>{format(dueDate, "MMM d, yyyy")}</span>
+              {endDate ? (
+                <span>{format(endDate, "MMM d, yyyy")}</span>
               ) : (
                 <>{t`Due date`}</>
               )}
@@ -606,9 +607,9 @@ export function NewCardForm({
                   }}
                 >
                   <DateSelector
-                    selectedDate={dueDate ?? undefined}
+                    selectedDate={endDate ?? undefined}
                     onDateSelect={(date) => {
-                      setValue("dueDate", date ?? null);
+                      setValue("endDate", date ?? null);
                       setIsDateSelectorOpen(false);
                     }}
                     weekStartsOn={workspace.weekStartDay}

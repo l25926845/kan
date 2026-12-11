@@ -829,6 +829,7 @@ export const update = async (
     visibility: BoardVisibilityStatus | undefined;
     boardPublicId: string;
     isArchived?: boolean;
+    requireDates?: boolean;
   },
 ) => {
   const [result] = await db
@@ -840,6 +841,9 @@ export const update = async (
       updatedAt: new Date(),
       ...(boardInput.isArchived !== undefined && {
         isArchived: boardInput.isArchived,
+      }),
+      ...(boardInput.requireDates !== undefined && {
+        requireDates: boardInput.requireDates,
       }),
     })
     .where(eq(boards.publicId, boardInput.boardPublicId))

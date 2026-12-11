@@ -109,7 +109,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const { openModal, modalContentType, entityId, isOpen } = useModal();
   const [selectedPublicListId, setSelectedPublicListId] =
     useState<PublicListId>("");
-  const [newCardInitialDueDate, setNewCardInitialDueDate] =
+  const [newCardInitialEndDate, setNewCardInitialEndDate] =
     useState<Date | null>(null);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
@@ -376,7 +376,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     },
   });
 
-  const updateCardDueDateMutation = useMutation({
+  const updateCardEndDateMutation = useMutation({
     mutationFn: updateCardFromInput,
     onMutate: async (args) => {
       await boardCache.cancel();
@@ -392,7 +392,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             ...list,
             cards: list.cards.map((card) =>
               card.publicId === args.cardPublicId
-                ? { ...card, dueDate: args.dueDate?.toISOString() ?? null }
+                ? {
+                    ...card,
+                    endDate: args.endDate?.toISOString() ?? null,
+                  }
                 : card,
             ),
           })),
@@ -404,7 +407,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     onError: (_error, _args, context) => {
       boardCache.setData(queryParams, context?.previousState);
       showPopup({
-        header: t`Unable to update due date`,
+        header: t`Unable to update dates`,
         message: t`Please try again later, or contact customer support.`,
         icon: "error",
       });
@@ -425,20 +428,20 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     if (!canCreateCard || !targetListPublicId || isFreeCloudPlan) return;
 
     setSelectedPublicListId(targetListPublicId);
-    setNewCardInitialDueDate(date);
+    setNewCardInitialEndDate(date);
     openModal("NEW_CARD");
   };
 
   const handleCalendarCardDrop = (
     cardPublicId: string,
-    dueDate: Date,
+    endDate: Date,
     onSettled: () => void,
   ) => {
     if (!canEditCard || isFreeCloudPlan) {
       onSettled();
       return;
     }
-    updateCardDueDateMutation.mutate({ cardPublicId, dueDate }, { onSettled });
+    updateCardEndDateMutation.mutate({ cardPublicId, endDate }, { onSettled });
   };
 
   const handleCardContextMenuAction = (action: CardContextMenuAction) => {
@@ -758,7 +761,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             boardData={boardData}
             listPublicId={selectedPublicListId}
             queryParams={queryParams}
-            initialDueDate={newCardInitialDueDate}
+            initialEndDate={newCardInitialEndDate}
           />
         </Modal>
 
@@ -1074,7 +1077,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                             key={`list.${list.publicId}`}
                             list={list}
                             setSelectedPublicListId={(publicListId) => {
-                              setNewCardInitialDueDate(null);
+                              setNewCardInitialEndDate(null);
                               setSelectedPublicListId(publicListId);
                             }}
                           >

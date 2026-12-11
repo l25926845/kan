@@ -12,47 +12,64 @@ import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
 import { updateCardFromInput } from "~/utils/cardMutations";
 
-interface DueDateSelectorProps {
+interface DateRangeSelectorProps {
   cardPublicId: string;
-  /** ISO string, as the API returns it. */
-  dueDate: string | null | undefined;
+  /** ISO strings, as the API returns them. */
+  startDate: string | null | undefined;
+  endDate: string | null | undefined;
   isLoading?: boolean;
   disabled?: boolean;
 }
 
-export function DueDateSelector({
+type Field = "startDate" | "endDate";
+
+export function DateRangeSelector({
   cardPublicId,
-  dueDate: dueDateIso,
+  startDate: startDateIso,
+  endDate: endDateIso,
   isLoading = false,
   disabled = false,
-}: DueDateSelectorProps) {
+}: DateRangeSelectorProps) {
   const { showPopup } = usePopup();
   const { workspace } = useWorkspace();
   const cardCache = useCardCache();
   const boardCache = useBoardCache();
-  const [isOpen, setIsOpen] = useState(false);
-  // Memoised so the sync effect below only runs when the date changes.
-  const dueDate = useMemo(
+
+  const startDate = useMemo(
     () =>
-      dueDateIso === undefined
+      startDateIso === undefined
         ? undefined
-        : dueDateIso
-          ? new Date(dueDateIso)
+        : startDateIso
+          ? new Date(startDateIso)
           : null,
-    [dueDateIso],
+    [startDateIso],
   );
-  const [pendingDate, setPendingDate] = useState<Date | null | undefined>(
-    dueDate,
+  const endDate = useMemo(
+    () =>
+      endDateIso === undefined
+        ? undefined
+        : endDateIso
+          ? new Date(endDateIso)
+          : null,
+    [endDateIso],
   );
 
-  // Sync pendingDate with dueDate when it changes externally
+  const [openField, setOpenField] = useState<Field | null>(null);
+  const [pendingStart, setPendingStart] = useState<Date | null | undefined>(
+    startDate,
+  );
+  const [pendingEnd, setPendingEnd] = useState<Date | null | undefined>(
+    endDate,
+  );
+
   useEffect(() => {
-    if (!isOpen) {
-      setPendingDate(dueDate);
+    if (!openField) {
+      setPendingStart(startDate);
+      setPendingEnd(endDate);
     }
-  }, [dueDate, isOpen]);
+  }, [startDate, endDate, openField]);
 
-  const updateDueDate = useMutation({
+  const updateDates = useMutation({
     mutationFn: updateCardFromInput,
     onMutate: async (update) => {
       await cardCache.byId.cancel();
@@ -61,13 +78,16 @@ export function DueDateSelector({
 
       cardCache.byId.setData({ cardPublicId }, (oldCard) => {
         if (!oldCard) return oldCard;
-
         return {
           ...oldCard,
-          dueDate:
-            update.dueDate !== undefined
-              ? (update.dueDate?.toISOString() ?? null)
-              : oldCard.dueDate,
+          startDate:
+            update.startDate !== undefined
+              ? (update.startDate?.toISOString() ?? null)
+              : oldCard.startDate,
+          endDate:
+            update.endDate !== undefined
+              ? (update.endDate?.toISOString() ?? null)
+              : oldCard.endDate,
         };
       });
 
@@ -76,7 +96,7 @@ export function DueDateSelector({
     onError: (_error, _update, context) => {
       cardCache.byId.setData({ cardPublicId }, context?.previousCard);
       showPopup({
-        header: t`Unable to update due date`,
+        header: t`Unable to update dates`,
         message: t`Please try again later, or contact customer support.`,
         icon: "error",
       });
@@ -87,60 +107,54 @@ export function DueDateSelector({
     },
   });
 
-  const handleDateSelect = (date: Date | undefined) => {
-    // Only update local state, don't fire mutation
-    setPendingDate(date ?? null);
+  const isRangeInvalid =
+    pendingStart instanceof Date &&
+    pendingEnd instanceof Date &&
+    pendingEnd < pendingStart;
+
+  const saveField = (field: Field) => {
+    if (disabled) return;
+    setOpenField(null);
+    const patch:
+      | { startDate: Date | null }
+      | { endDate: Date | null }
+      | { startDate: Date | null; endDate: Date | null } =
+      field === "startDate"
+        ? { startDate: pendingStart ?? null }
+        : { endDate: pendingEnd ?? null };
+    updateDates.mutate({ cardPublicId, ...patch });
   };
 
-  const handleBackdropClick = () => {
-    // Only fire mutation if date actually changed
-    const pendingIsNull = pendingDate === null || pendingDate === undefined;
-    const dueIsNull = dueDate === null || dueDate === undefined;
-
-    let dateChanged = false;
-    if (pendingIsNull && !dueIsNull) {
-      dateChanged = true;
-    } else if (!pendingIsNull && dueIsNull) {
-      dateChanged = true;
-    } else if (!pendingIsNull && !dueIsNull) {
-      // Both are non-null at this point
-      if (pendingDate instanceof Date && dueDate instanceof Date) {
-        dateChanged = pendingDate.getTime() !== dueDate.getTime();
-      }
-    }
-
-    // Close popover immediately
-    setIsOpen(false);
-
-    // Fire mutation if date changed (optimistic update will handle UI)
-    if (dateChanged) {
-      updateDueDate.mutate({
-        cardPublicId,
-        dueDate: pendingDate ?? null,
-      });
-    }
-  };
-
-  return (
+  const renderField = (
+    field: Field,
+    value: Date | null | undefined,
+    pending: Date | null | undefined,
+    setPending: (d: Date | null | undefined) => void,
+    label: string,
+  ) => (
     <div className="relative flex w-full items-center text-left">
       <button
         type="button"
-        onClick={() => !disabled && setIsOpen(!isOpen)}
+        onClick={() => !disabled && setOpenField(field)}
         disabled={isLoading || disabled}
-        className={`flex h-full w-full items-center rounded-[5px] border border-light-50 py-1 pl-2 text-left text-xs text-neutral-900 dark:border-dark-50 dark:text-dark-1000 ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-light-300 hover:bg-light-200 dark:hover:border-dark-200 dark:hover:bg-dark-100"}`}
+        className={`flex h-full w-full items-center rounded-[5px] border border-light-50 py-1 pl-2 text-left text-xs text-neutral-900 dark:border-dark-50 dark:text-dark-1000 ${
+          disabled
+            ? "cursor-not-allowed opacity-60"
+            : "hover:border-light-300 hover:bg-light-200 dark:hover:border-dark-200 dark:hover:bg-dark-100"
+        }`}
       >
-        {dueDate ? (
-          <span>{format(dueDate, "MMM d, yyyy")}</span>
+        {value ? (
+          <span>{format(value, "MMM d, yyyy")}</span>
         ) : (
           <>
             <HiMiniPlus size={22} className="pr-2" />
-            {t`Set due date`}
+            {label}
           </>
         )}
       </button>
-      {isOpen && !disabled && (
+      {openField === field && !disabled && (
         <>
-          <div className="fixed inset-0 z-10" onClick={handleBackdropClick} />
+          <div className="fixed inset-0 z-10" onClick={() => setOpenField(null)} />
           <div
             className="absolute top-full -left-8 z-20 mt-2 rounded-md border border-light-200 bg-light-50 shadow-lg dark:border-dark-200 dark:bg-dark-100"
             onClick={(e) => {
@@ -151,12 +165,43 @@ export function DueDateSelector({
             }}
           >
             <DateSelector
-              selectedDate={pendingDate ?? undefined}
-              onDateSelect={handleDateSelect}
+              selectedDate={pending ?? undefined}
+              onDateSelect={(d) => {
+                if (field === "startDate") setPendingStart(d);
+                else setPendingEnd(d);
+              }}
               weekStartsOn={workspace.weekStartDay}
             />
+            <div className="flex items-center justify-between border-t border-light-200 px-3 py-2 dark:border-dark-200">
+              <button
+                type="button"
+                onClick={() => saveField(field)}
+                className="rounded-md bg-primary-gradient px-3 py-1 text-xs font-semibold text-white"
+              >
+                {t`Save`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpenField(null)}
+                className="ml-2 text-xs text-light-900 hover:underline dark:text-dark-900"
+              >
+                {t`Cancel`}
+              </button>
+            </div>
           </div>
         </>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="space-y-2">
+      {renderField("startDate", startDate, pendingStart, setPendingStart, t`Set start date`)}
+      {renderField("endDate", endDate, pendingEnd, setPendingEnd, t`Set end date`)}
+      {isRangeInvalid && (
+        <p className="text-xs text-red-600 dark:text-red-400">
+          {t`End date must not be before start date`}
+        </p>
       )}
     </div>
   );

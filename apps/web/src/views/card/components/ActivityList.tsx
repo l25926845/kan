@@ -62,7 +62,7 @@ const getActivityText = ({
   isSelf,
   label,
   fromTitle,
-  toDueDate,
+  toEndDate,
   dateLocale,
   mergedLabels,
   attachmentName,
@@ -76,8 +76,8 @@ const getActivityText = ({
   isSelf: boolean;
   label: string | null;
   fromTitle?: string | null;
-  fromDueDate?: Date | null;
-  toDueDate?: Date | null;
+  fromEndDate?: Date | null;
+  toEndDate?: Date | null;
   dateLocale: DateFnsLocale;
   mergedLabels?: string[];
   attachmentName?: string | null;
@@ -289,10 +289,10 @@ const getActivityText = ({
     );
   }
 
-  if (type === "card.updated.dueDate.added" && toDueDate) {
-    const showYear = !isSameYear(toDueDate, new Date());
+  if (type === "card.updated.dueDate.added" && toEndDate) {
+    const showYear = !isSameYear(toEndDate, new Date());
     const formattedDate = format(
-      toDueDate,
+      toEndDate,
       showYear ? "do MMM yyyy" : "do MMM",
       { locale: dateLocale },
     );
@@ -303,10 +303,10 @@ const getActivityText = ({
     );
   }
 
-  if (type === "card.updated.dueDate.updated" && toDueDate) {
-    const showYear = !isSameYear(toDueDate, new Date());
+  if (type === "card.updated.dueDate.updated" && toEndDate) {
+    const showYear = !isSameYear(toEndDate, new Date());
     const formattedDate = format(
-      toDueDate,
+      toEndDate,
       showYear ? "do MMM yyyy" : "do MMM",
       { locale: dateLocale },
     );
@@ -390,8 +390,8 @@ const ActivityItems = ({
       isSelf: activity.member?.user?.id === sessionData?.user.id,
       label: activity.label?.name ?? null,
       fromTitle: activity.fromTitle ?? null,
-      fromDueDate: activity.fromDueDate ? new Date(activity.fromDueDate) : null,
-      toDueDate: activity.toDueDate ? new Date(activity.toDueDate) : null,
+      fromEndDate: activity.fromEndDate ? new Date(activity.fromEndDate) : null,
+      toEndDate: activity.toEndDate ? new Date(activity.toEndDate) : null,
       dateLocale,
       mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
       attachmentName:

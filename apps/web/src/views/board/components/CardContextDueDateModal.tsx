@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useGetCard } from "@kan/api-client/hooks";
 
 import { useModal } from "~/providers/modal";
-import { DueDateSelector } from "~/views/card/components/DueDateSelector";
+import { DateRangeSelector } from "~/views/card/components/DueDateSelector";
 
 export function CardContextDueDateModal() {
   const { entityId: cardPublicId, closeModal } = useModal();
@@ -20,14 +20,15 @@ export function CardContextDueDateModal() {
   return (
     <div className="p-4">
       <h2 className="mb-4 text-lg font-semibold text-light-1000 dark:text-dark-1000">
-        {t`Set due date`}
+        {t`Set dates`}
       </h2>
       {isLoading ? (
         <div className="h-10 w-full animate-pulse rounded-sm bg-light-200 dark:bg-dark-300" />
       ) : (
-        <DueDateSelector
+        <DateRangeSelector
           cardPublicId={cardPublicId}
-          dueDate={card?.dueDate ?? null}
+          startDate={card?.startDate ?? null}
+          endDate={card?.endDate ?? null}
         />
       )}
       <div className="mt-4 flex justify-end">

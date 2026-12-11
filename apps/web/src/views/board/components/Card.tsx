@@ -24,7 +24,8 @@ const Card = ({
   description,
   comments,
   attachments,
-  dueDate: dueDateIso,
+  startDate,
+  endDate,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -55,12 +56,16 @@ const Card = ({
   description: string | null;
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
-  dueDate?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
 }) => {
   const { dateLocale } = useLocalisation();
-  const dueDate = dueDateIso ? new Date(dueDateIso) : null;
-  const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
-  const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
+  const startDateIso = startDate;
+  const endDateIso = endDate;
+  const start = startDateIso ? new Date(startDateIso) : null;
+  const end = endDateIso ? new Date(endDateIso) : null;
+  const showYear = end ? !isSameYear(end, new Date()) : false;
+  const isOverdue = end ? isBefore(end, startOfDay(new Date())) : false;
   const cardSummary = summary ?? {
     hasDescription:
       (description?.replace(/<[^>]*>/g, "").trim().length ?? 0) > 0,
@@ -84,7 +89,7 @@ const Card = ({
             100,
         )
       : 0;
-  const hasDueDate = !!dueDate;
+  const hasDueDate = !!end;
 
   return (
     <div className="flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-md active:translate-y-0 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:border-accent-700 dark:hover:bg-dark-300 dark:hover:shadow-md">
@@ -117,7 +122,7 @@ const Card = ({
                   <HiBars3BottomLeft className="h-4 w-4" />
                 </div>
               )}
-              {dueDate && (
+              {(start || end) && (
                 <div
                   className={twMerge(
                     "flex items-center gap-1",
@@ -128,9 +133,15 @@ const Card = ({
                 >
                   <HiOutlineClock className="h-4 w-4" />
                   <span className="text-[11px]">
-                    {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
-                      locale: dateLocale,
-                    })}
+                    {start && end
+                      ? `${format(start, showYear ? "do MMM yyyy" : "do MMM", {
+                          locale: dateLocale,
+                        })} → ${format(end, showYear ? "do MMM yyyy" : "do MMM", {
+                          locale: dateLocale,
+                        })}`
+                      : format(end ?? start ?? new Date(0), showYear ? "do MMM yyyy" : "do MMM", {
+                          locale: dateLocale,
+                        })}
                   </span>
                 </div>
               )}

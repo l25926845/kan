@@ -13,6 +13,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { t } from "@lingui/core/macro";
 import {
+  addDays,
   addMonths,
   eachDayOfInterval,
   endOfMonth,
@@ -45,7 +46,8 @@ interface CalendarCard {
   publicId: string;
   title: string;
   cardNumber: number | null;
-  dueDate: string | null;
+  startDate: string | null;
+  endDate: string | null;
   labels: { name: string; colourCode: string | null }[];
 }
 
@@ -144,7 +146,7 @@ interface CalendarViewProps {
   onDateClick: (date: Date) => void;
   onCardDrop: (
     cardPublicId: string,
-    dueDate: Date,
+    endDate: Date,
     onSettled: () => void,
   ) => void;
 }
@@ -179,7 +181,7 @@ const CalendarView = ({
 
   const [pendingMove, setPendingMove] = useState<{
     cardPublicId: string;
-    dueDate: Date;
+    endDate: Date;
   } | null>(null);
 
   const cardsByDay = useMemo(() => {
@@ -187,15 +189,25 @@ const CalendarView = ({
 
     for (const list of lists) {
       for (const card of list.cards) {
-        const dueDate =
+        const startIso =
           pendingMove?.cardPublicId === card.publicId
-            ? pendingMove.dueDate
-            : card.dueDate && new Date(card.dueDate);
-        if (!dueDate) continue;
-        const key = format(dueDate, "yyyy-MM-dd");
-        const existing = map.get(key) ?? [];
-        existing.push(card);
-        map.set(key, existing);
+            ? null
+            : card.startDate;
+        const endIso =
+          pendingMove?.cardPublicId === card.publicId
+            ? pendingMove.endDate.toISOString()
+            : card.endDate;
+        if (!endIso) continue;
+        const start = startIso ? new Date(startIso) : null;
+        const end = new Date(endIso);
+        if (start && start >= end) continue;
+        const from = start ?? end;
+        for (let d = from; d <= end; d = addDays(d, 1)) {
+          const key = format(d, "yyyy-MM-dd");
+          const existing = map.get(key) ?? [];
+          existing.push(card);
+          map.set(key, existing);
+        }
       }
     }
 
@@ -280,7 +292,7 @@ const CalendarView = ({
     if (!targetDay) return;
 
     const cardPublicId = String(active.id);
-    setPendingMove({ cardPublicId, dueDate: targetDay.date });
+    setPendingMove({ cardPublicId, endDate: targetDay.date });
     onCardDrop(cardPublicId, targetDay.date, () => setPendingMove(null));
   };
 
