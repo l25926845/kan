@@ -81,6 +81,22 @@
     ],
     "translation": "Não foi possível importar {0} quadros. Tente novamente ou entre em contato com o suporte se o problema persistir."
   },
+  "UtDeek": {
+    "message": "{0} cards",
+    "placeholders": {
+      "0": [
+        "unscheduledCards.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        262
+      ]
+    ],
+    "translation": ""
+  },
   "baIPh3": {
     "message": "{0} cards due",
     "placeholders": {
@@ -237,6 +253,25 @@
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
         210
+      ]
+    ],
+    "translation": ""
+  },
+  "ulcpH4": {
+    "message": "{total} tasks across {0} months",
+    "placeholders": {
+      "0": [
+        "months.length"
+      ],
+      "total": [
+        "total"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        388
       ]
     ],
     "translation": ""
@@ -4046,6 +4081,18 @@
     ],
     "translation": ""
   },
+  "H7OUPr": {
+    "message": "Day",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        195
+      ]
+    ],
+    "translation": ""
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -7555,6 +7602,18 @@
     ],
     "translation": "Segunda-feira"
   },
+  "HajiZl": {
+    "message": "Month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        197
+      ]
+    ],
+    "translation": ""
+  },
   "-8Nek_": {
     "message": "Monthly",
     "placeholders": {},
@@ -7981,6 +8040,18 @@
     ],
     "translation": "Newsletter"
   },
+  "hXzOVo": {
+    "message": "Next",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        242
+      ]
+    ],
+    "translation": ""
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -8206,6 +8277,18 @@
     ],
     "translation": "Nenhuma função encontrada para este workspace ainda."
   },
+  "oGNPil": {
+    "message": "No unscheduled cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        267
+      ]
+    ],
+    "translation": ""
+  },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
     "placeholders": {},
@@ -8217,6 +8300,18 @@
       ]
     ],
     "translation": "Nenhum webhook configurado. Adicione um webhook para receber notificações."
+  },
+  "PKM6px": {
+    "message": "Nothing",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        402
+      ]
+    ],
+    "translation": ""
   },
   "9h7RDh": {
     "message": "Offer",
@@ -9174,6 +9269,18 @@
     ],
     "translation": "Posição na lista (0 = primeira, deixe vazio para o final)"
   },
+  "DHhJ7s": {
+    "message": "Previous",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        232
+      ]
+    ],
+    "translation": ""
+  },
   "1xwZj_": {
     "message": "Previous month",
     "placeholders": {},
@@ -9958,6 +10065,22 @@
       ]
     ],
     "translation": "Economize tempo com modelos de quadro reutilizáveis."
+  },
+  "gmB6oO": {
+    "message": "Schedule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        238
+      ],
+      [
+        "src/views/schedule/index.tsx",
+        204
+      ]
+    ],
+    "translation": ""
   },
   "cOh-MI": {
     "message": "Screening",
@@ -10883,15 +11006,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        246
+        263
       ],
       [
         "src/components/SideNavigation.tsx",
-        247
+        264
       ],
       [
         "src/components/SideNavigation.tsx",
-        257
+        274
       ]
     ],
     "translation": "Iniciar teste gratuito"
@@ -12716,6 +12839,18 @@
     "translation": "Assentos ilimitados e recursos avançados para equipes em crescimento.",
     "obsolete": true
   },
+  "cJ44lA": {
+    "message": "Unscheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        259
+      ]
+    ],
+    "translation": ""
+  },
   "SMaFdc": {
     "message": "Unsubscribe",
     "placeholders": {},
@@ -13381,6 +13516,18 @@
     ],
     "translation": "Webhooks"
   },
+  "zx4BuL": {
+    "message": "Week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        196
+      ]
+    ],
+    "translation": ""
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
@@ -13737,6 +13884,18 @@
       ]
     ],
     "translation": "Escrevendo"
+  },
+  "3PAU4M": {
+    "message": "Year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        198
+      ]
+    ],
+    "translation": ""
   },
   "zkWmBh": {
     "message": "Yearly",

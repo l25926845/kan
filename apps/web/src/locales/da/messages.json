@@ -81,6 +81,22 @@
     ],
     "translation": ""
   },
+  "UtDeek": {
+    "message": "{0} cards",
+    "placeholders": {
+      "0": [
+        "unscheduledCards.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        262
+      ]
+    ],
+    "translation": ""
+  },
   "baIPh3": {
     "message": "{0} cards due",
     "placeholders": {
@@ -237,6 +253,25 @@
       [
         "src/views/board/components/BatchMoveCardsModal.tsx",
         210
+      ]
+    ],
+    "translation": ""
+  },
+  "ulcpH4": {
+    "message": "{total} tasks across {0} months",
+    "placeholders": {
+      "0": [
+        "months.length"
+      ],
+      "total": [
+        "total"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        388
       ]
     ],
     "translation": ""
@@ -4020,6 +4055,18 @@
     ],
     "translation": ""
   },
+  "H7OUPr": {
+    "message": "Day",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        195
+      ]
+    ],
+    "translation": ""
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -7477,6 +7524,18 @@
     ],
     "translation": "Mandag"
   },
+  "HajiZl": {
+    "message": "Month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        197
+      ]
+    ],
+    "translation": ""
+  },
   "-8Nek_": {
     "message": "Monthly",
     "placeholders": {},
@@ -7903,6 +7962,18 @@
     ],
     "translation": "Nyhedsbrev"
   },
+  "hXzOVo": {
+    "message": "Next",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        242
+      ]
+    ],
+    "translation": ""
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -8128,6 +8199,18 @@
     ],
     "translation": "Der er endnu ikke fundet nogen roller for dette arbejdsområde."
   },
+  "oGNPil": {
+    "message": "No unscheduled cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        267
+      ]
+    ],
+    "translation": ""
+  },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
     "placeholders": {},
@@ -8139,6 +8222,18 @@
       ]
     ],
     "translation": "Ingen webhooks konfigureret. Tilføj en webhook for at modtage notifikationer."
+  },
+  "PKM6px": {
+    "message": "Nothing",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        402
+      ]
+    ],
+    "translation": ""
   },
   "9h7RDh": {
     "message": "Offer",
@@ -9096,6 +9191,18 @@
     ],
     "translation": "Placering på listen (0 = først, lad feltet være tomt for sidst)"
   },
+  "DHhJ7s": {
+    "message": "Previous",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        232
+      ]
+    ],
+    "translation": ""
+  },
   "1xwZj_": {
     "message": "Previous month",
     "placeholders": {},
@@ -9880,6 +9987,22 @@
       ]
     ],
     "translation": "Spar tid med genanvendelige tavleskabeloner."
+  },
+  "gmB6oO": {
+    "message": "Schedule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        238
+      ],
+      [
+        "src/views/schedule/index.tsx",
+        204
+      ]
+    ],
+    "translation": ""
   },
   "cOh-MI": {
     "message": "Screening",
@@ -10805,15 +10928,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        246
+        263
       ],
       [
         "src/components/SideNavigation.tsx",
-        247
+        264
       ],
       [
         "src/components/SideNavigation.tsx",
-        257
+        274
       ]
     ],
     "translation": "Start gratis prøveperiode"
@@ -12638,6 +12761,18 @@
     "translation": "Ubegrænset antal pladser og avancerede funktioner til voksende teams.",
     "obsolete": true
   },
+  "cJ44lA": {
+    "message": "Unscheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        259
+      ]
+    ],
+    "translation": ""
+  },
   "EkH9pt": {
     "message": "Update",
     "placeholders": {},
@@ -13273,6 +13408,18 @@
     ],
     "translation": "Webhooks"
   },
+  "zx4BuL": {
+    "message": "Week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        196
+      ]
+    ],
+    "translation": ""
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
@@ -13616,6 +13763,18 @@
       ]
     ],
     "translation": "Skrivning"
+  },
+  "3PAU4M": {
+    "message": "Year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/schedule/index.tsx",
+        198
+      ]
+    ],
+    "translation": ""
   },
   "zkWmBh": {
     "message": "Yearly",

@@ -5,7 +5,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
-import { HiBolt } from "react-icons/hi2";
+import { HiBolt, HiCalendarDays } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
@@ -222,6 +222,23 @@ export default function SideNavigation({
                 />
               </li>
             ))}
+            <li>
+              <Link
+                href="/schedule"
+                className={twMerge(
+                  "flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal transition-colors duration-150",
+                  isCollapsed ? "md:justify-center" : "justify-between",
+                  pathname.includes("/schedule")
+                    ? "bg-accent-500/10 font-medium text-accent-700 dark:bg-accent-400/15 dark:text-accent-200"
+                    : "text-neutral-600 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200",
+                )}
+              >
+                <div className="flex items-center gap-x-3">
+                  <HiCalendarDays size={18} className="text-dark-900 dark:text-dark-1000" />
+                  <span className={isCollapsed ? "md:hidden" : ""}>{t`Schedule`}</span>
+                </div>
+              </Link>
+            </li>
           </ul>
         </div>
 
