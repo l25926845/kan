@@ -85,14 +85,19 @@
     "message": "{0} cards",
     "placeholders": {
       "0": [
+        "group.cards.length",
         "unscheduledCards.length"
       ]
     },
     "comments": [],
     "origin": [
       [
+        "src/views/report/index.tsx",
+        369
+      ],
+      [
         "src/views/schedule/index.tsx",
-        262
+        273
       ]
     ],
     "translation": ""
@@ -172,7 +177,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        925
+        930
       ]
     ],
     "translation": "{0} nicht gefunden"
@@ -271,7 +276,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        388
+        399
       ]
     ],
     "translation": ""
@@ -1808,7 +1813,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        897
+        902
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1913,7 +1918,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        915
+        920
       ]
     ],
     "translation": "Board-Name"
@@ -2758,7 +2763,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        461
+        466
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3477,6 +3482,18 @@
     ],
     "translation": "In Link umwandeln"
   },
+  "PiH3UR": {
+    "message": "Copied!",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        299
+      ]
+    ],
+    "translation": ""
+  },
   "5RkSzq": {
     "message": "Copy board link",
     "placeholders": {},
@@ -3748,11 +3765,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        157
+        158
       ],
       [
         "src/views/board/index.tsx",
-        1056
+        1079
       ]
     ],
     "translation": "Neue Liste erstellen"
@@ -4088,7 +4105,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        195
+        206
       ]
     ],
     "translation": ""
@@ -5412,6 +5429,18 @@
     ],
     "translation": "Ausführung"
   },
+  "7et0yn": {
+    "message": "Export Markdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        299
+      ]
+    ],
+    "translation": ""
+  },
   "GwNIE2": {
     "message": "Extended Roadmap",
     "placeholders": {},
@@ -5884,6 +5913,18 @@
     ],
     "translation": "Spaß"
   },
+  "MeLVaU": {
+    "message": "Gantt",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewToggle.tsx",
+        53
+      ]
+    ],
+    "translation": ""
+  },
   "Weq9zb": {
     "message": "General",
     "placeholders": {},
@@ -5963,7 +6004,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1038
+        1061
       ]
     ],
     "translation": "Legen Sie los, indem Sie eine neue Liste erstellen"
@@ -6970,6 +7011,18 @@
     ],
     "translation": "Groß"
   },
+  "rTwgPH": {
+    "message": "Last month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        70
+      ]
+    ],
+    "translation": ""
+  },
   "JGvwnU": {
     "message": "Last used",
     "placeholders": {},
@@ -6982,6 +7035,18 @@
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
         226
+      ]
+    ],
+    "translation": ""
+  },
+  "j9tmna": {
+    "message": "Last week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        68
       ]
     ],
     "translation": ""
@@ -7133,7 +7198,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        459
+        464
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7609,7 +7674,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        197
+        208
       ]
     ],
     "translation": ""
@@ -7951,7 +8016,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        980
+        985
       ]
     ],
     "translation": "Neue Liste"
@@ -8047,7 +8112,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        242
+        253
       ]
     ],
     "translation": ""
@@ -8152,6 +8217,18 @@
     ],
     "translation": ""
   },
+  "_6o8k5": {
+    "message": "No cards in this period",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        359
+      ]
+    ],
+    "translation": ""
+  },
   "OpNhRn": {
     "message": "No credit card required",
     "placeholders": {},
@@ -8163,6 +8240,18 @@
       ]
     ],
     "translation": "Keine Kreditkarte erforderlich"
+  },
+  "j9dCnE": {
+    "message": "No dated cards on this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/GanttView.tsx",
+        70
+      ]
+    ],
+    "translation": ""
   },
   "MK16u2": {
     "message": "No dates",
@@ -8220,7 +8309,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1034
+        1057
       ]
     ],
     "translation": "Keine Listen"
@@ -8232,7 +8321,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1039
+        1062
       ]
     ],
     "translation": "Es wurden noch keine Listen erstellt"
@@ -8284,7 +8373,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        267
+        278
       ]
     ],
     "translation": ""
@@ -8308,7 +8397,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        402
+        413
       ]
     ],
     "translation": ""
@@ -8497,6 +8586,18 @@
     ],
     "translation": "OSS Friends"
   },
+  "DZl3OH": {
+    "message": "Overall",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        344
+      ]
+    ],
+    "translation": ""
+  },
   "ddrz1m": {
     "message": "Overdue",
     "placeholders": {},
@@ -8505,6 +8606,10 @@
       [
         "src/views/board/components/Filters.tsx",
         122
+      ],
+      [
+        "src/views/report/index.tsx",
+        406
       ]
     ],
     "translation": "Überfällig"
@@ -9024,15 +9129,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        317
       ],
       [
         "src/views/board/index.tsx",
-        370
+        375
       ],
       [
         "src/views/board/index.tsx",
-        411
+        416
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9232,7 +9337,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        468
+        473
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9276,7 +9381,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        232
+        243
       ]
     ],
     "translation": ""
@@ -9789,6 +9894,22 @@
     ],
     "translation": "hat Checklistenelement umbenannt in <0>{0}</0>"
   },
+  "gjpdaf": {
+    "message": "Report",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        255
+      ],
+      [
+        "src/views/report/index.tsx",
+        292
+      ]
+    ],
+    "translation": ""
+  },
   "Yx0Ud8": {
     "message": "Requested",
     "placeholders": {},
@@ -10077,7 +10198,7 @@
       ],
       [
         "src/views/schedule/index.tsx",
-        204
+        215
       ]
     ],
     "translation": ""
@@ -11006,15 +11127,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        263
+        280
       ],
       [
         "src/components/SideNavigation.tsx",
-        264
+        281
       ],
       [
         "src/components/SideNavigation.tsx",
-        274
+        291
       ]
     ],
     "translation": "Kostenlose Testversion starten"
@@ -11180,6 +11301,18 @@
     ],
     "translation": "System"
   },
+  "Q3P_4s": {
+    "message": "Task",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/GanttView.tsx",
+        78
+      ]
+    ],
+    "translation": ""
+  },
   "KM6m8p": {
     "message": "Team",
     "placeholders": {},
@@ -11239,11 +11372,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        897
+        902
       ],
       [
         "src/views/board/index.tsx",
-        934
+        939
       ]
     ],
     "translation": "Vorlage"
@@ -11728,6 +11861,18 @@
     ],
     "translation": "Die Berechtigungen dieses Mitglieds wurden auf die Standardwerte seiner Rolle zurückgesetzt."
   },
+  "oW3yYY": {
+    "message": "This month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        69
+      ]
+    ],
+    "translation": ""
+  },
   "ROcqIU": {
     "message": "This password reset link is invalid or has expired.",
     "placeholders": {},
@@ -11767,6 +11912,18 @@
       ]
     ],
     "translation": "Diese URL ist reserviert"
+  },
+  "yByRxz": {
+    "message": "This week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        67
+      ]
+    ],
+    "translation": ""
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -11851,6 +12008,18 @@
       ]
     ],
     "translation": "Dieser Workspace-Benutzername ist bereits vergeben"
+  },
+  "xYHlfW": {
+    "message": "This year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        71
+      ]
+    ],
+    "translation": ""
   },
   "pEb95p": {
     "message": "Ticket ID copied to clipboard",
@@ -12119,7 +12288,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        466
+        471
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12451,7 +12620,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        369
+        374
       ],
       [
         "src/views/card/index.tsx",
@@ -12503,7 +12672,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        410
+        415
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
@@ -12548,7 +12717,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        316
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -12846,7 +13015,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        259
+        270
       ]
     ],
     "translation": ""
@@ -13523,7 +13692,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        196
+        207
       ]
     ],
     "translation": ""
@@ -13892,7 +14061,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        198
+        209
       ]
     ],
     "translation": ""
@@ -14025,11 +14194,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        968
+        973
       ],
       [
         "src/views/board/index.tsx",
-        1045
+        1068
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

@@ -59,10 +59,16 @@ const statusMeta: Record<
   },
 };
 
+const metaOf = (status: string) =>
+  statusMeta[status] ?? {
+    label: "未开始",
+    className: "text-neutral-600 dark:text-dark-800",
+    dot: "bg-light-400 dark:bg-dark-500",
+  };
+
 interface ScheduleCard {
   publicId: string;
   title: string;
-  boardPublicId: string;
   boardName: string;
   status: string;
   startDate: string | null;
@@ -83,7 +89,7 @@ const ScheduleView = () => {
   const [granularity, setGranularity] = useState<Granularity>("week");
   const [anchor, setAnchor] = useState<Date>(() => new Date());
 
-  const { data: boards } = useGetBoards(workspace.publicId, {
+  const { data: boards } = useGetBoards(workspace.publicId, undefined, {
     query: { enabled: !!workspace.publicId, select: (res) => res.data },
   });
 
@@ -93,9 +99,13 @@ const ScheduleView = () => {
     queryFn: async () => {
       if (!boards?.length) return [];
       const results = await Promise.all(
-        boards.map((board) =>
-          getBoard(board.publicId, { type: "regular", cardView: "summary" }),
-        ),
+        boards.map(async (board) => {
+          const { data: boardData } = await getBoard(board.publicId, {
+            type: "regular",
+            cardView: "summary",
+          });
+          return boardData;
+        }),
       );
       return results.flatMap((board) =>
         (board.lists ?? []).flatMap((list) =>
@@ -162,6 +172,7 @@ const ScheduleView = () => {
       date,
       cards: dayMap.get(format(date, "yyyy-MM-dd")) ?? [],
       isCurrentPeriod: true,
+      isToday: isToday(date),
     }));
   }, [allCards, granularity, anchor]);
 
@@ -329,7 +340,7 @@ interface StatusCardProps {
 const cardHref = (cardPublicId: string) => `/cards/${cardPublicId}`;
 
 const StatusCard = ({ card, compact = false }: StatusCardProps) => {
-  const meta = statusMeta[card.status] ?? statusMeta.not_started;
+  const meta = metaOf(card.status);
   return (
     <Link
       href={cardHref(card.publicId)}

@@ -66,6 +66,7 @@ import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfir
 import BoardDropdown from "./components/BoardDropdown";
 import { BatchMoveCardsModal } from "./components/BatchMoveCardsModal";
 import CalendarView from "./components/CalendarView";
+import GanttView from "./components/GanttView";
 import { CardContextDueDateModal } from "./components/CardContextDueDateModal";
 import { CardContextDuplicateModal } from "./components/CardContextDuplicateModal";
 import { CardContextLabelsModal } from "./components/CardContextLabelsModal";
@@ -196,14 +197,18 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const upgradeUrl = `/upgrade/select-plan?plan=team&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent(router.asPath)}`;
 
   const requestedView: BoardView =
-    router.query.view === "calendar" ? "calendar" : "board";
+    router.query.view === "calendar"
+      ? "calendar"
+      : router.query.view === "gantt"
+        ? "gantt"
+        : "board";
 
   const view: BoardView = isTemplate ? "board" : requestedView;
 
   const handleViewChange = (nextView: BoardView) => {
     const nextQuery = { ...router.query };
-    if (nextView === "calendar") {
-      nextQuery.view = "calendar";
+    if (nextView === "calendar" || nextView === "gantt") {
+      nextQuery.view = nextView;
     } else {
       delete nextQuery.view;
     }
@@ -995,7 +1000,25 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           </div>
         </div>
 
-        {view === "calendar" ? (
+        {view === "gantt" && boardData ? (
+          <GanttView
+            cards={boardData.lists.flatMap((list) =>
+              list.cards.map((card) => ({
+                publicId: card.publicId,
+                title: card.title,
+                status: card.status,
+                startDate: card.startDate,
+                endDate: card.endDate,
+              })),
+            )}
+            cardPrefix={boardData.workspace.cardPrefix}
+            cardNumbers={Object.fromEntries(
+              boardData.lists.flatMap((list) =>
+                list.cards.map((card) => [card.publicId, card.cardNumber]),
+              ),
+            )}
+          />
+        ) : view === "calendar" ? (
           boardData && (
             <CalendarView
               lists={boardData.lists}

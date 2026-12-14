@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
-import { HiCalendarDays, HiOutlineViewColumns } from "react-icons/hi2";
+import { HiCalendarDays, HiOutlineViewColumns, HiBars3 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
-export type BoardView = "board" | "calendar";
+export type BoardView = "board" | "calendar" | "gantt";
 
 interface ViewToggleProps {
   view: BoardView;
@@ -40,6 +40,17 @@ const ViewToggle = ({ view, onChange }: ViewToggleProps) => {
       >
         <HiCalendarDays className="h-4 w-4" />
         <span className="hidden sm:inline">{t`Calendar`}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange("gantt")}
+        className={twMerge(
+          baseButtonClasses,
+          view === "gantt" ? activeClasses : inactiveClasses,
+        )}
+      >
+        <HiBars3 className="h-4 w-4" />
+        <span className="hidden sm:inline">{t`Gantt`}</span>
       </button>
     </div>
   );
