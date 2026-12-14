@@ -335,7 +335,7 @@ const ReportView = () => {
                 <span key={status} className="flex items-center gap-1.5">
                   <span className={twMerge("size-2 rounded-full", metaOf(status).dot)} />
                   <span className={metaOf(status).className}>
-                    metaOf(status).label {counts[status] ?? 0}
+                    {metaOf(status).label} {counts[status] ?? 0}
                   </span>
                 </span>
               ))}
