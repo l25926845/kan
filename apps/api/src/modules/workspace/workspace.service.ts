@@ -63,14 +63,20 @@ export class WorkspaceService {
           round(
             100.0 * (
               select count(*) from card_checklist_item
-              where "cardId" = ${cards.id} and completed and "deletedAt" is null
+              where "checklistId" in (
+                select id from card_checklist
+                where "cardId" = ${cards.id} and "deletedAt" is null
+              )
+              and completed and "deletedAt" is null
             ) /
             nullif((
               select count(*) from card_checklist
               where "cardId" = ${cards.id} and "deletedAt" is null
             ), 0)
-          )::int`,
-      })
+          )::int,
+          0
+        )`,
+        })
       .from(cards)
       .innerJoin(lists, eq(cards.listId, lists.id))
       .innerJoin(boards, eq(lists.boardId, boards.id))
