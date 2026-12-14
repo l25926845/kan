@@ -5,11 +5,9 @@ import { useMemo, useState } from "react";
 import { HiArrowDownTray, HiDocumentDuplicate } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
-import { getBoard } from "@kan/api-client";
-import { useGetBoards } from "@kan/api-client/hooks";
-
 import Button from "~/components/Button";
 import { useWorkspace } from "~/providers/workspace";
+import { fetchWorkspaceCards, type WorkspaceCard as ReportCard } from "~/utils/workspaceCards";
 
 type RangePreset = "this_week" | "last_week" | "this_month" | "last_month" | "this_year";
 
@@ -53,16 +51,6 @@ const metaOf = (status: string) =>
     dot: "bg-light-400 dark:bg-dark-500",
   };
 
-interface ReportCard {
-  publicId: string;
-  title: string;
-  boardName: string;
-  status: string;
-  startDate: string | null;
-  endDate: string | null;
-  progress: number;
-}
-
 const rangePresets: { value: RangePreset; label: string }[] = [
   { value: "this_week", label: t`This week` },
   { value: "last_week", label: t`Last week` },
@@ -76,49 +64,11 @@ const ReportView = () => {
   const [preset, setPreset] = useState<RangePreset>("this_week");
   const [copied, setCopied] = useState(false);
 
-  const { data: boards } = useGetBoards(workspace.publicId, undefined, {
-    query: { enabled: !!workspace.publicId, select: (res) => res.data },
-  });
-
-  const { data: allCards, isLoading } = useQuery({
-    queryKey: ["report", boards?.map((b) => b.publicId)],
-    queryFn: async () => {
-      if (!boards?.length) return [];
-      const results = await Promise.all(
-        boards.map(async (board) => {
-          const { data: boardData } = await getBoard(board.publicId, {
-            type: "regular",
-            cardView: "full",
-          });
-          return boardData;
-        }),
-      );
-      return results.flatMap((board) =>
-        (board.lists ?? []).flatMap((list) =>
-          (list.cards ?? []).map((card) => {
-            const total = (card.checklists ?? []).reduce(
-              (sum, cl) => sum + (cl.items ?? []).length,
-              0,
-            );
-            const done = (card.checklists ?? []).reduce(
-              (sum, cl) =>
-                sum + (cl.items ?? []).filter((item) => item.completed).length,
-              0,
-            );
-            return {
-              publicId: card.publicId,
-              title: card.title,
-              boardName: board.name,
-              status: card.status ?? "not_started",
-              startDate: card.startDate,
-              endDate: card.endDate,
-              progress: total > 0 ? Math.round((done / total) * 100) : 0,
-            };
-          }),
-        ),
-      );
-    },
-    enabled: !!boards?.length,
+  const { data: allCards, isLoading, error: cardsError } = useQuery({
+    queryKey: ["report-cards", workspace.publicId],
+    queryFn: () => fetchWorkspaceCards(workspace.publicId),
+    enabled: !!workspace.publicId,
+    staleTime: 60_000,
   });
 
   const { rangeStart, rangeEnd, rangeLabel } = useMemo(() => {
@@ -320,6 +270,12 @@ const ReportView = () => {
           {rangeLabel}
         </span>
       </div>
+
+      {cardsError && (
+        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+          {t`Failed to load cards`}: {String(cardsError.message)}
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-2">

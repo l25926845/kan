@@ -27,6 +27,7 @@ import {
   WorkspaceListItemDto,
   WorkspaceUpdateResponseDto,
   WorkspaceWithBoardsResponseDto,
+  WorkspaceCardsResponseDto,
 } from "./dto/workspace.dto.js";
 import { WorkspaceService } from "./workspace.service.js";
 
@@ -98,6 +99,20 @@ export class WorkspaceController {
     @Param("workspacePublicId") workspacePublicId: string,
   ): Promise<WorkspaceDetailResponseDto> {
     return this.workspaceService.byId({ workspacePublicId, userId: user.id });
+  }
+
+  @Get(":workspacePublicId/cards")
+  @ApiOperation({
+    operationId: "getWorkspaceCards",
+    summary: "Get every card across a workspace's boards (aggregated)",
+  })
+  @ApiParam({ name: "workspacePublicId" })
+  @ZodResponse({ status: 200, type: WorkspaceCardsResponseDto })
+  async cards(
+    @CurrentUser() user: User,
+    @Param("workspacePublicId") workspacePublicId: string,
+  ): Promise<WorkspaceCardsResponseDto> {
+    return this.workspaceService.allCards({ workspacePublicId, userId: user.id });
   }
 
   @Get(":workspacePublicId/search")

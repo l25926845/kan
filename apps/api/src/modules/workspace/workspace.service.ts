@@ -7,6 +7,8 @@ import {
 } from "@nestjs/common";
 
 import type { WorkspacePlan } from "@kan/db/schema";
+import { and, eq, isNull, sql } from "drizzle-orm";
+import { boards, cards, lists } from "@kan/db/schema";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as subscriptionRepo from "@kan/db/repository/subscription.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
@@ -35,6 +37,59 @@ export class WorkspaceService {
         deletedAt: membership.workspace.deletedAt?.toISOString() ?? null,
       },
     }));
+  }
+
+  async allCards(input: { workspacePublicId: string; userId: string }) {
+    const workspace = await assertFound(
+      workspaceRepo.getByPublicId(db, input.workspacePublicId),
+      `Workspace with public ID ${input.workspacePublicId} not found`,
+    );
+
+    await assertPermission(db, input.userId, workspace.id, "board:view");
+
+    // One aggregated query for every card across the workspace's boards,
+    // with checklist progress as a correlated subquery — powers the schedule
+    // and report pages in a single request.
+    return db
+      .select({
+        publicId: cards.publicId,
+        title: cards.title,
+        status: cards.status,
+        startDate: cards.startDate,
+        endDate: cards.endDate,
+        boardName: boards.name,
+        boardPublicId: boards.publicId,
+        progress: sql<number>`coalesce(
+          round(
+            100.0 * (
+              select count(*) from card_checklist_item
+              where "cardId" = ${cards.id} and completed and "deletedAt" is null
+            ) /
+            nullif((
+              select count(*) from card_checklist
+              where "cardId" = ${cards.id} and "deletedAt" is null
+            ), 0)
+          )::int`,
+      })
+      .from(cards)
+      .innerJoin(lists, eq(cards.listId, lists.id))
+      .innerJoin(boards, eq(lists.boardId, boards.id))
+      .where(
+        and(
+          eq(boards.workspaceId, workspace.id),
+          eq(boards.type, "regular"),
+          isNull(cards.deletedAt),
+          isNull(boards.deletedAt),
+          isNull(lists.deletedAt),
+        ),
+      )
+      .then((rows) =>
+        rows.map((row) => ({
+          ...row,
+          startDate: row.startDate?.toISOString() ?? null,
+          endDate: row.endDate?.toISOString() ?? null,
+        })),
+      );
   }
 
   async checkSlugAvailability(input: {

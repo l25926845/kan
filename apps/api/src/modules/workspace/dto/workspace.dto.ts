@@ -253,3 +253,18 @@ export const SearchResultSchema = z.discriminatedUnion("type", [
 // extend a class from a bare boolean schema, so this stays a plain schema
 // and the controller documents it with a manual `schema: { type: "boolean" }`.
 export const HasAvailablePartnerSlotResponseSchema = z.boolean();
+
+export const WorkspaceCardSchema = z.object({
+  publicId: z.string(),
+  title: z.string(),
+  status: z.enum(["not_started", "in_progress", "pending_review", "completed", "blocked"]),
+  startDate: z.iso.datetime().nullable(),
+  endDate: z.iso.datetime().nullable(),
+  boardName: z.string(),
+  boardPublicId: z.string(),
+  progress: z.number(),
+});
+
+export const WorkspaceCardsResponseSchema = z.array(WorkspaceCardSchema);
+
+export class WorkspaceCardsResponseDto extends createZodDto(WorkspaceCardsResponseSchema) {}

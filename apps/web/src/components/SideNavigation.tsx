@@ -4,7 +4,7 @@ import { Button } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { HiBolt, HiCalendarDays, HiChartBar } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
@@ -209,53 +209,59 @@ export default function SideNavigation({
 
           <WorkspaceMenu isCollapsed={isCollapsed} />
           <ul role="list" className="space-y-1">
-            {navigation.map((item) => (
-              <li key={item.name}>
-                <ReactiveButton
-                  href={item.href}
-                  current={pathname.includes(item.href)}
-                  name={item.name}
-                  json={item.icon}
-                  isCollapsed={isCollapsed}
-                  onCloseSideNav={onCloseSideNav}
-                  keyboardShortcut={item.keyboardShortcut}
-                />
-              </li>
+            {navigation.map((item, index) => (
+              <Fragment key={item.name}>
+                {index === 0 && (
+                  <>
+                    <li>
+                      <Link
+                        href="/schedule"
+                        className={twMerge(
+                          "flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal transition-colors duration-150",
+                          isCollapsed ? "md:justify-center" : "justify-between",
+                          pathname.includes("/schedule")
+                            ? "bg-accent-500/10 font-medium text-accent-700 dark:bg-accent-400/15 dark:text-accent-200"
+                            : "text-neutral-600 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200",
+                        )}
+                      >
+                        <div className="flex items-center gap-x-3">
+                          <HiCalendarDays size={18} className="text-dark-900 dark:text-dark-1000" />
+                          <span className={isCollapsed ? "md:hidden" : ""}>{t`Schedule`}</span>
+                        </div>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/report"
+                        className={twMerge(
+                          "flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal transition-colors duration-150",
+                          isCollapsed ? "md:justify-center" : "justify-between",
+                          pathname.includes("/report")
+                            ? "bg-accent-500/10 font-medium text-accent-700 dark:bg-accent-400/15 dark:text-accent-200"
+                            : "text-neutral-600 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200",
+                        )}
+                      >
+                        <div className="flex items-center gap-x-3">
+                          <HiChartBar size={18} className="text-dark-900 dark:text-dark-1000" />
+                          <span className={isCollapsed ? "md:hidden" : ""}>{t`Report`}</span>
+                        </div>
+                      </Link>
+                    </li>
+                  </>
+                )}
+                <li>
+                  <ReactiveButton
+                    href={item.href}
+                    current={pathname.includes(item.href)}
+                    name={item.name}
+                    json={item.icon}
+                    isCollapsed={isCollapsed}
+                    onCloseSideNav={onCloseSideNav}
+                    keyboardShortcut={item.keyboardShortcut}
+                  />
+                </li>
+              </Fragment>
             ))}
-            <li>
-              <Link
-                href="/schedule"
-                className={twMerge(
-                  "flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal transition-colors duration-150",
-                  isCollapsed ? "md:justify-center" : "justify-between",
-                  pathname.includes("/schedule")
-                    ? "bg-accent-500/10 font-medium text-accent-700 dark:bg-accent-400/15 dark:text-accent-200"
-                    : "text-neutral-600 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200",
-                )}
-              >
-                <div className="flex items-center gap-x-3">
-                  <HiCalendarDays size={18} className="text-dark-900 dark:text-dark-1000" />
-                  <span className={isCollapsed ? "md:hidden" : ""}>{t`Schedule`}</span>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/report"
-                className={twMerge(
-                  "flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal transition-colors duration-150",
-                  isCollapsed ? "md:justify-center" : "justify-between",
-                  pathname.includes("/report")
-                    ? "bg-accent-500/10 font-medium text-accent-700 dark:bg-accent-400/15 dark:text-accent-200"
-                    : "text-neutral-600 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200",
-                )}
-              >
-                <div className="flex items-center gap-x-3">
-                  <HiChartBar size={18} className="text-dark-900 dark:text-dark-1000" />
-                  <span className={isCollapsed ? "md:hidden" : ""}>{t`Report`}</span>
-                </div>
-              </Link>
-            </li>
           </ul>
         </div>
 

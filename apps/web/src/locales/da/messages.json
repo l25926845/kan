@@ -93,11 +93,11 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        369
+        325
       ],
       [
         "src/views/schedule/index.tsx",
-        273
+        241
       ]
     ],
     "translation": ""
@@ -276,7 +276,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        399
+        367
       ]
     ],
     "translation": ""
@@ -3476,7 +3476,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        299
+        249
       ]
     ],
     "translation": ""
@@ -4079,7 +4079,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        206
+        168
       ]
     ],
     "translation": ""
@@ -5384,7 +5384,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        299
+        249
       ]
     ],
     "translation": ""
@@ -5472,6 +5472,22 @@
       ]
     ],
     "translation": "Videooplysningerne kunne ikke hentes"
+  },
+  "NHqVlq": {
+    "message": "Failed to load cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/report/index.tsx",
+        276
+      ],
+      [
+        "src/views/schedule/index.tsx",
+        222
+      ]
+    ],
+    "translation": ""
   },
   "YtUfwW": {
     "message": "Failed to login with {0}. Please try again.",
@@ -6953,7 +6969,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        70
+        58
       ]
     ],
     "translation": ""
@@ -6981,7 +6997,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        68
+        56
       ]
     ],
     "translation": ""
@@ -7596,7 +7612,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        208
+        170
       ]
     ],
     "translation": ""
@@ -8034,7 +8050,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        253
+        215
       ]
     ],
     "translation": ""
@@ -8146,7 +8162,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        359
+        315
       ]
     ],
     "translation": ""
@@ -8295,7 +8311,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        278
+        246
       ]
     ],
     "translation": ""
@@ -8319,7 +8335,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        413
+        381
       ]
     ],
     "translation": ""
@@ -8515,7 +8531,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        344
+        300
       ]
     ],
     "translation": ""
@@ -8531,7 +8547,7 @@
       ],
       [
         "src/views/report/index.tsx",
-        406
+        362
       ]
     ],
     "translation": "Overskredet"
@@ -9303,7 +9319,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        243
+        205
       ]
     ],
     "translation": ""
@@ -9823,11 +9839,11 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        255
+        246
       ],
       [
         "src/views/report/index.tsx",
-        292
+        242
       ]
     ],
     "translation": ""
@@ -10116,11 +10132,11 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        238
+        229
       ],
       [
         "src/views/schedule/index.tsx",
-        215
+        177
       ]
     ],
     "translation": ""
@@ -11049,15 +11065,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        280
+        286
       ],
       [
         "src/components/SideNavigation.tsx",
-        281
+        287
       ],
       [
         "src/components/SideNavigation.tsx",
-        291
+        297
       ]
     ],
     "translation": "Start gratis prøveperiode"
@@ -11790,7 +11806,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        69
+        57
       ]
     ],
     "translation": ""
@@ -11842,7 +11858,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        67
+        55
       ]
     ],
     "translation": ""
@@ -11938,7 +11954,7 @@
     "origin": [
       [
         "src/views/report/index.tsx",
-        71
+        59
       ]
     ],
     "translation": ""
@@ -12937,7 +12953,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        270
+        238
       ]
     ],
     "translation": ""
@@ -13584,7 +13600,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        207
+        169
       ]
     ],
     "translation": ""
@@ -13940,7 +13956,7 @@
     "origin": [
       [
         "src/views/schedule/index.tsx",
-        209
+        171
       ]
     ],
     "translation": ""

@@ -17,11 +17,9 @@ import { useMemo, useState } from "react";
 import { HiCalendarDays } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
-import { getBoard } from "@kan/api-client";
-import { useGetBoards } from "@kan/api-client/hooks";
-
 import { useWorkspace } from "~/providers/workspace";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { fetchWorkspaceCards, type WorkspaceCard as ScheduleCard } from "~/utils/workspaceCards";
 
 type Granularity = "day" | "week" | "month" | "year";
 
@@ -66,15 +64,6 @@ const metaOf = (status: string) =>
     dot: "bg-light-400 dark:bg-dark-500",
   };
 
-interface ScheduleCard {
-  publicId: string;
-  title: string;
-  boardName: string;
-  status: string;
-  startDate: string | null;
-  endDate: string | null;
-}
-
 interface DayBucket {
   key: string;
   date: Date;
@@ -89,38 +78,11 @@ const ScheduleView = () => {
   const [granularity, setGranularity] = useState<Granularity>("week");
   const [anchor, setAnchor] = useState<Date>(() => new Date());
 
-  const { data: boards } = useGetBoards(workspace.publicId, undefined, {
-    query: { enabled: !!workspace.publicId, select: (res) => res.data },
-  });
-
-  // Pull every card across all boards (summary view carries status + dates).
-  const { data: allCards, isLoading } = useQuery({
-    queryKey: ["schedule", boards?.map((b) => b.publicId)],
-    queryFn: async () => {
-      if (!boards?.length) return [];
-      const results = await Promise.all(
-        boards.map(async (board) => {
-          const { data: boardData } = await getBoard(board.publicId, {
-            type: "regular",
-            cardView: "summary",
-          });
-          return boardData;
-        }),
-      );
-      return results.flatMap((board) =>
-        (board.lists ?? []).flatMap((list) =>
-          (list.cards ?? []).map((card) => ({
-            publicId: card.publicId,
-            title: card.title,
-            boardName: board.name,
-            status: card.status ?? "not_started",
-            startDate: card.startDate,
-            endDate: card.endDate,
-          })),
-        ),
-      );
-    },
-    enabled: !!boards?.length,
+  const { data: allCards, isLoading, error: cardsError } = useQuery({
+    queryKey: ["schedule-cards", workspace.publicId],
+    queryFn: () => fetchWorkspaceCards(workspace.publicId),
+    enabled: !!workspace.publicId,
+    staleTime: 60_000,
   });
 
   const buckets = useMemo<DayBucket[]>(() => {
@@ -254,6 +216,12 @@ const ScheduleView = () => {
           </button>
         </div>
       </div>
+
+      {cardsError && (
+        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+          {t`Failed to load cards`}: {String(cardsError.message)}
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-2">
