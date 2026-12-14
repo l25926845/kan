@@ -140,7 +140,7 @@ const ScheduleView = () => {
 
   const unscheduledCards = useMemo<ScheduleCard[]>(() => {
     if (!allCards) return [];
-    return allCards.filter((card) => !card.endDate);
+    return allCards.filter((card) => !card.endDate && card.status !== "completed");
   }, [allCards]);
 
   const periodLabel =
@@ -246,7 +246,7 @@ const ScheduleView = () => {
                 {t`No unscheduled cards`}
               </p>
             ) : (
-              <div className="space-y-1">
+              <div className="max-h-64 space-y-1 overflow-y-auto">
                 {unscheduledCards.map((card) => (
                   <StatusCard key={card.publicId} card={card} />
                 ))}
