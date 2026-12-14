@@ -70,8 +70,12 @@ export class WorkspaceService {
               and completed and "deletedAt" is null
             ) /
             nullif((
-              select count(*) from card_checklist
-              where "cardId" = ${cards.id} and "deletedAt" is null
+              select count(*) from card_checklist_item
+              where "checklistId" in (
+                select id from card_checklist
+                where "cardId" = ${cards.id} and "deletedAt" is null
+              )
+              and "deletedAt" is null
             ), 0)
           )::int,
           0
