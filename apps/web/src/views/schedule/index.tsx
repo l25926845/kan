@@ -327,6 +327,11 @@ const StatusCard = ({ card, compact = false }: StatusCardProps) => {
           {card.boardName}
         </span>
       )}
+      {compact && (
+        <span className="ml-1 text-[10px] text-light-400 dark:text-dark-600">
+          {card.boardName}
+        </span>
+      )}
     </Link>
   );
 };
