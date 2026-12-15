@@ -331,11 +331,23 @@ const ReportView = () => {
                       <Link
                         key={card.publicId}
                         href={`/cards/${card.publicId}`}
-                        className="flex items-center gap-3 rounded-md border border-light-200 px-3 py-2 transition-colors hover:bg-light-100 dark:border-dark-200 dark:hover:bg-dark-200"
+                        className="flex flex-col gap-1.5 rounded-md border border-light-200 px-3 py-2 transition-colors hover:bg-light-100 md:flex-row md:items-center md:gap-3 dark:border-dark-200 dark:hover:bg-dark-200"
                       >
                         <span className="flex-auto truncate text-sm text-light-1000 dark:text-dark-1000">
                           {card.title}
                         </span>
+                        <div className="flex items-center gap-2 md:hidden">
+                          <span className="rounded bg-light-200 px-1.5 py-0.5 text-[11px] font-medium text-light-700 dark:bg-dark-300 dark:text-dark-800">
+                            {card.boardName}
+                          </span>
+                          {(card.startDate || card.endDate) && (
+                            <span className="text-xs font-medium text-blue-600 dark:text-blue-300">
+                              {card.startDate && card.endDate
+                                ? `${format(new Date(card.startDate), "MM-dd")} -> ${format(new Date(card.endDate), "MM-dd")}`
+                                : format(new Date(card.endDate ?? (card.startDate as string)), "MM-dd")}
+                            </span>
+                          )}
+                        </div>
                         <span className="hidden shrink-0 rounded bg-light-200 px-1.5 py-0.5 text-[11px] font-medium text-light-700 dark:bg-dark-300 dark:text-dark-800 sm:block">
                           {card.boardName}
                         </span>
@@ -346,10 +358,12 @@ const ReportView = () => {
                               : format(new Date(card.endDate ?? (card.startDate as string)), "MM-dd")}
                           </span>
                         )}
-                        <ProgressBar value={card.progress} />
-                        <span className="w-9 shrink-0 text-right text-xs text-light-700 dark:text-dark-800">
-                          {card.progress}%
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <ProgressBar value={card.progress} />
+                          <span className="w-9 shrink-0 text-right text-xs text-light-700 dark:text-dark-800">
+                            {card.progress}%
+                          </span>
+                        </div>
                       </Link>
                     ))}
                   </div>
@@ -368,11 +382,19 @@ const ReportView = () => {
                   <Link
                     key={card.publicId}
                     href={`/cards/${card.publicId}`}
-                    className="flex items-center gap-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 transition-colors hover:bg-red-100 text-sm dark:border-red-500/30 dark:bg-red-500/10 dark:hover:bg-red-500/20"
+                    className="flex flex-col gap-1.5 rounded-md border border-red-200 bg-red-50 px-3 py-2 transition-colors hover:bg-red-100 text-sm md:flex-row md:items-center md:gap-3 dark:border-red-500/30 dark:bg-red-500/10 dark:hover:bg-red-500/20"
                   >
                     <span className="flex-auto truncate text-light-1000 dark:text-dark-1000">
                       {card.title}
                     </span>
+                    <div className="flex items-center gap-2 md:hidden">
+                      <span className="rounded bg-red-100 px-1.5 py-0.5 text-[11px] font-medium text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                        {card.boardName}
+                      </span>
+                      <span className="text-xs font-semibold text-red-700 dark:text-red-300">
+                        {format(new Date(card.endDate as string), "MM-dd")}
+                      </span>
+                    </div>
                     <span className="hidden shrink-0 rounded bg-red-100 px-1.5 py-0.5 text-[11px] font-medium text-red-700 dark:bg-red-500/20 dark:text-red-300 sm:block">
                       {card.boardName}
                     </span>

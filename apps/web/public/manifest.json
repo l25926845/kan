@@ -1,11 +1,10 @@
 {
-  "background_color": "#000000",
+  "background_color": "#f8f9fa",
   "categories": [
     "business",
-    "productivity",
-    "utilities"
+    "productivity"
   ],
-  "description": "The open source Trello alternative.",
+  "description": "项目管理看板",
   "display": "standalone",
   "icons": [
     {
@@ -13,27 +12,19 @@
       "src": "/icon-512.png",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "sizes": "512x512",
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "id": "/",
-  "screenshots": [
-    {
-      "sizes": "1624x1561",
-      "src": "/screenshot-wide.png",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "sizes": "1290x2796",
-      "src": "/screenshot-narrow.png",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
-  ],
-  "orientation": "portrait-primary",
-  "name": "Kan.bn | The open source alternative to Trello",
+  "orientation": "any",
+  "name": "Leo's Kan",
   "scope": "/",
-  "short_name": "Kan.bn",
+  "short_name": "Kan",
   "start_url": "/",
-  "theme_color": "#000000"
+  "theme_color": "#4f46e5"
 }
