@@ -231,29 +231,6 @@ const ScheduleView = () => {
         </div>
       ) : (
         <>
-          <div className="mb-8">
-            <div className="mb-3 flex items-center gap-2">
-              <HiCalendarDays className="h-4 w-4 text-light-700 dark:text-dark-800" />
-              <h2 className="text-sm font-semibold text-light-1000 dark:text-dark-1000">
-                {t`Unscheduled`}
-              </h2>
-              <span className="text-xs text-light-700 dark:text-dark-800">
-                {t`${unscheduledCards.length} cards`}
-              </span>
-            </div>
-            {unscheduledCards.length === 0 ? (
-              <p className="text-sm text-light-900 dark:text-dark-900">
-                {t`No unscheduled cards`}
-              </p>
-            ) : (
-              <div className="max-h-64 space-y-1 overflow-y-auto">
-                {unscheduledCards.map((card) => (
-                  <StatusCard key={card.publicId} card={card} />
-                ))}
-              </div>
-            )}
-          </div>
-
           {granularity === "year" ? (
             <YearView
               buckets={buckets}
@@ -294,6 +271,29 @@ const ScheduleView = () => {
               ))}
             </div>
           )}
+
+          <div className="mt-8">
+            <div className="mb-3 flex items-center gap-2">
+              <HiCalendarDays className="h-4 w-4 text-light-700 dark:text-dark-800" />
+              <h2 className="text-sm font-semibold text-light-1000 dark:text-dark-1000">
+                {t`Unscheduled`}
+              </h2>
+              <span className="text-xs text-light-700 dark:text-dark-800">
+                {t`${unscheduledCards.length} cards`}
+              </span>
+            </div>
+            {unscheduledCards.length === 0 ? (
+              <p className="text-sm text-light-900 dark:text-dark-900">
+                {t`No unscheduled cards`}
+              </p>
+            ) : (
+              <div className="max-h-64 space-y-1 overflow-y-auto">
+                {unscheduledCards.map((card) => (
+                  <StatusCard key={card.publicId} card={card} />
+                ))}
+              </div>
+            )}
+          </div>
         </>
       )}
     </div>
@@ -323,12 +323,12 @@ const StatusCard = ({ card, compact = false }: StatusCardProps) => {
         </span>
       </span>
       {!compact && (
-        <span className="mt-0.5 block text-[10px] text-light-500 dark:text-dark-700">
+        <span className="mt-0.5 block text-[11px] font-medium text-light-700 dark:text-dark-800">
           {card.boardName}
         </span>
       )}
       {compact && (
-        <span className="ml-1 text-[10px] text-light-400 dark:text-dark-600">
+        <span className="ml-1 text-[10px] font-medium text-light-600 dark:text-dark-700">
           {card.boardName}
         </span>
       )}
