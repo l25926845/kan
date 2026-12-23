@@ -6,6 +6,7 @@ export interface WorkspaceCard {
   status: string;
   startDate: string | null;
   endDate: string | null;
+  externalTaskId: string | null;
   boardName: string;
   boardPublicId: string;
   progress: number;

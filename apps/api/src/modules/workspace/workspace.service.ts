@@ -57,6 +57,7 @@ export class WorkspaceService {
         status: cards.status,
         startDate: cards.startDate,
         endDate: cards.endDate,
+        externalTaskId: cards.externalTaskId,
         boardName: boards.name,
         boardPublicId: boards.publicId,
         progress: sql<number>`coalesce(

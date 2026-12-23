@@ -260,6 +260,7 @@ export const WorkspaceCardSchema = z.object({
   status: z.enum(["not_started", "in_progress", "pending_review", "completed", "blocked"]),
   startDate: z.iso.datetime().nullable(),
   endDate: z.iso.datetime().nullable(),
+  externalTaskId: z.string().nullable(),
   boardName: z.string(),
   boardPublicId: z.string(),
   progress: z.number(),

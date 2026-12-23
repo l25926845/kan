@@ -95,9 +95,11 @@ export const cards = pgTable(
     startDate: timestamp("startDate"),
     endDate: timestamp("endDate"),
     status: cardStatusEnum("status").notNull().default("not_started"),
+    externalTaskId: varchar("externalTaskId", { length: 255 }),
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),
+    index("card_external_task_id_idx").on(table.externalTaskId),
   ],
 ).enableRLS();
 

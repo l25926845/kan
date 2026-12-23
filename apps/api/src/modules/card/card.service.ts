@@ -159,6 +159,7 @@ export class CardService {
       startDate: input.startDate ?? null,
       endDate: input.endDate ?? null,
       status: input.status,
+      externalTaskId: input.externalTaskId ?? null,
     });
 
     const newCardId = newCard.id;

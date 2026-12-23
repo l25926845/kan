@@ -110,6 +110,7 @@ export const create = async (
         startDate: cardInput.startDate ?? null,
         endDate: cardInput.endDate ?? null,
         status: cardInput.status ?? "not_started",
+        externalTaskId: cardInput.externalTaskId ?? null,
       })
       .returning({
         id: cards.id,

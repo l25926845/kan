@@ -61,6 +61,7 @@ export const CreateCardSchema = z.object({
   description: z
     .string()
     .max(10000)
+    .default("")
     .describe(
       "Card description. Plain text, or markdown or HTML for formatting.",
     ),
@@ -70,23 +71,31 @@ export const CreateCardSchema = z.object({
     .describe("Public ID of the list to add the card to."),
   labelPublicIds: z
     .array(z.string().min(12))
+    .default([])
     .describe("Public IDs of board labels to attach."),
   memberPublicIds: z
     .array(z.string().min(12))
+    .default([])
     .describe("Public IDs of workspace members (not user IDs) to assign."),
   position: z
     .enum(["start", "end"])
+    .default("end")
     .describe("Add the card at the start or end of the list."),
-  startDate: startDateInput.describe(
+  startDate: startDateInput.optional().nullable().describe(
     "Start date in ISO 8601.",
   ),
-  endDate: endDateInput.describe(
+  endDate: endDateInput.optional().nullable().describe(
     "End date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
   ),
   status: z
     .enum(cardStatuses)
     .optional()
     .describe("Card lifecycle status."),
+  externalTaskId: z
+    .string()
+    .max(255)
+    .optional()
+    .describe("External task ID for deduplication (e.g. from WeCom smart sheet)."),
 });
 
 export class CreateCardDto extends createZodDto(CreateCardSchema) {}
