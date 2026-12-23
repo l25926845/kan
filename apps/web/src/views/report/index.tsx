@@ -344,7 +344,7 @@ const ReportView = () => {
               </span>
             </div>
             <div className="mt-2 flex items-center gap-2">
-              <span className="text-xs text-light-700 dark:text-dark-800">{t`Completion`}</span>
+              <span className="text-xs text-light-700 dark:text-dark-800">完成率</span>
               <div className="h-2 w-48 overflow-hidden rounded-full bg-light-200 dark:bg-dark-300">
                 <div
                   className="h-full rounded-full bg-emerald-500"
@@ -422,12 +422,12 @@ const ReportView = () => {
                         </div>
                         {urgentIds.has(card.publicId) && (
                           <span className="hidden shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 md:block">
-                            {t`Urgent`}
+                            {紧急}
                           </span>
                         )}
                         {urgentIds.has(card.publicId) && (
                           <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 md:hidden">
-                            {t`Urgent`}
+                            {紧急}
                           </span>
                         )}
                       </Link>
@@ -441,7 +441,7 @@ const ReportView = () => {
           {urgent.length > 0 && (
             <div className="mt-8">
               <h2 className="mb-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
-                {t`Urgent`} ﾷ {urgent.length}
+                {紧急} ﾷ {urgent.length}
               </h2>
               <div className="space-y-1.5">
                 {urgent.map((card) => (
