@@ -153,6 +153,11 @@ const ReportView = () => {
         )
       : 0;
 
+  const completionRate =
+    cardsInRange.length > 0
+      ? Math.round(((counts.completed ?? 0) / cardsInRange.length) * 100)
+      : 0;
+
   const overdue = useMemo(() => {
     if (!allCards) return [];
     const today = new Date();
@@ -163,6 +168,26 @@ const ReportView = () => {
     );
   }, [allCards]);
 
+  const urgent = useMemo(() => {
+    if (!allCards) return [];
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return allCards.filter(
+      (card) =>
+        (card.status === "in_progress" || card.status === "pending_review") &&
+        card.endDate &&
+        new Date(card.endDate) >= now &&
+        new Date(card.endDate) < tomorrow,
+    );
+  }, [allCards]);
+
+  const urgentIds = useMemo(
+    () => new Set(urgent.map((c) => c.publicId)),
+    [urgent],
+  );
+
   const buildMarkdown = () => {
     const lines: string[] = [];
     lines.push(`# Leo's Kan ${preset === "this_year" ? "年报" : "周报"}（${rangeLabel}）`);
@@ -170,7 +195,7 @@ const ReportView = () => {
     lines.push(
       `概览：完成 ${counts.completed ?? 0} · 进行中 ${counts.in_progress ?? 0} · 待评审 ${
         counts.pending_review ?? 0
-      } · 阻塞 ${counts.blocked ?? 0} · 未开始 ${counts.not_started ?? 0}`,
+      } · 阻塞 ${counts.blocked ?? 0} · 未开始 ${counts.not_started ?? 0} · 完成率 ${completionRate}%`,
     );
     lines.push("");
     for (const group of grouped) {
@@ -185,6 +210,15 @@ const ReportView = () => {
             : "";
         lines.push(
           `- ${card.title}（${card.boardName}）${range ? " " + range : ""} ${card.progress}%`,
+        );
+      }
+      lines.push("");
+    }
+    if (urgent.length > 0) {
+      lines.push(`【即将到期】`);
+      for (const card of urgent) {
+        lines.push(
+          `- ${card.title}（${card.boardName}，${format(new Date(card.endDate as string), "MM-dd")}）`,
         );
       }
       lines.push("");
@@ -309,6 +343,18 @@ const ReportView = () => {
                 {overallProgress}%
               </span>
             </div>
+            <div className="mt-2 flex items-center gap-2">
+              <span className="text-xs text-light-700 dark:text-dark-800">{t`Completion`}</span>
+              <div className="h-2 w-48 overflow-hidden rounded-full bg-light-200 dark:bg-dark-300">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${Math.max(completionRate, 2)}%` }}
+                />
+              </div>
+              <span className="text-xs font-semibold text-light-1000 dark:text-dark-1000">
+                {completionRate}%
+              </span>
+            </div>
           </div>
 
           {grouped.length === 0 ? (
@@ -374,11 +420,56 @@ const ReportView = () => {
                             {card.progress}%
                           </span>
                         </div>
+                        {urgentIds.has(card.publicId) && (
+                          <span className="hidden shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 md:block">
+                            {t`Urgent`}
+                          </span>
+                        )}
+                        {urgentIds.has(card.publicId) && (
+                          <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 md:hidden">
+                            {t`Urgent`}
+                          </span>
+                        )}
                       </Link>
                     ))}
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {urgent.length > 0 && (
+            <div className="mt-8">
+              <h2 className="mb-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
+                {t`Urgent`} ﾷ {urgent.length}
+              </h2>
+              <div className="space-y-1.5">
+                {urgent.map((card) => (
+                  <Link
+                    key={card.publicId}
+                    href={`/cards/${card.publicId}`}
+                    className="flex flex-col gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 transition-colors hover:bg-amber-100 text-sm md:flex-row md:items-center md:gap-3 dark:border-amber-500/30 dark:bg-amber-500/10 dark:hover:bg-amber-500/20"
+                  >
+                    <span className="flex-auto truncate text-light-1000 dark:text-dark-1000">
+                      {card.title}
+                    </span>
+                    <div className="flex items-center gap-2 md:hidden">
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                        {card.boardName}
+                      </span>
+                      <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                        {format(new Date(card.endDate as string), "MM-dd")}
+                      </span>
+                    </div>
+                    <span className="hidden shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 sm:block">
+                      {card.boardName}
+                    </span>
+                    <span className="shrink-0 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                      {format(new Date(card.endDate as string), "MM-dd")}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 
