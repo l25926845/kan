@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import { format, startOfWeek, endOfWeek, addWeeks } from "date-fns";
+import { format, startOfWeek, endOfWeek, addWeeks, differenceInCalendarDays } from "date-fns";
 import { useMemo, useState } from "react";
 import { HiArrowDownTray, HiDocumentDuplicate } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
@@ -347,6 +347,11 @@ const ReportView = () => {
                                 : format(new Date(card.endDate ?? (card.startDate as string)), "MM-dd")}
                             </span>
                           )}
+                          {card.startDate && card.endDate && (
+                            <span className="text-[11px] font-medium text-neutral-500 dark:text-dark-600">
+                              {differenceInCalendarDays(new Date(card.endDate), new Date(card.startDate)) + 1}天
+                            </span>
+                          )}
                         </div>
                         <span className="hidden shrink-0 rounded bg-light-200 px-1.5 py-0.5 text-[11px] font-medium text-light-700 dark:bg-dark-300 dark:text-dark-800 sm:block">
                           {card.boardName}
@@ -356,6 +361,11 @@ const ReportView = () => {
                             {card.startDate && card.endDate
                               ? `${format(new Date(card.startDate), "MM-dd")} -> ${format(new Date(card.endDate), "MM-dd")}`
                               : format(new Date(card.endDate ?? (card.startDate as string)), "MM-dd")}
+                          </span>
+                        )}
+                        {card.startDate && card.endDate && (
+                          <span className="hidden shrink-0 rounded bg-light-100 px-1.5 py-0.5 text-[11px] font-medium text-neutral-500 dark:bg-dark-200 dark:text-dark-600 md:block">
+                            {differenceInCalendarDays(new Date(card.endDate), new Date(card.startDate)) + 1}天
                           </span>
                         )}
                         <div className="flex items-center gap-2">
