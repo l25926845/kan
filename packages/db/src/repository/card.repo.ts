@@ -47,6 +47,7 @@ export const create = async (
     position: "start" | "end";
     startDate?: Date | null; endDate?: Date | null;
     status?: CardStatus;
+    externalTaskId?: string | null;
   },
 ) => {
   return db.transaction(async (tx) => {
